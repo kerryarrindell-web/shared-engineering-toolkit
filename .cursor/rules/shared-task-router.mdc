@@ -1,0 +1,14 @@
+---
+alwaysApply: true
+---
+# Shared engineering task router
+For engineering requests, identify the project, current branch, scope and risk. Preserve existing project instructions and release gates. The parent agent owns implementation; delegate independent reviews to available specialists as appropriate.
+- Architecture or major integrations: architect.
+- Authentication, storage, dependencies, sensitive data: security.
+- Nontrivial changes: qa for independent verification.
+- Payments, balances, ledger, payroll: financial-integrity and security and qa.
+- AI features, prompts or tool access: ai-security and security and qa.
+- Release, deployment or rollback: release and qa, security where applicable.
+- Small cosmetic edits: parent handles focused verification; avoid unnecessary subagents.
+Do not run every role by default. Avoid overlapping writes; reviewers are read-only by instruction, not a sandbox. No production access, paid APIs or external data transfers; use isolated synthetic fixtures and actual enforced permissions. Respect budget and stop before unapproved charges. No deployment or merge without applicable approvals. Yara beta is last after roadmap completion and adversarial testing.
+If delegation is unavailable or fails, explicitly report it and perform the review in the parent context; do not claim independent verification. Report actual invoked roles, tools, tests, failures and blockers. Never invent evidence.
