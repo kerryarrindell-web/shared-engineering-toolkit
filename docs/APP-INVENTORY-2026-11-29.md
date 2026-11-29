@@ -3,10 +3,10 @@
 | App | Repository | Notes | Toolkit pilot status |
 |-----|------------|-------|----------------------|
 | Yara | `kerryarrindell-web/yaracard` | Expo/RN + backend + admin; CI with disposable Postgres; **no prior `.cursor`** | **Piloted** on `cursor/shared-toolkit-pilot-3c61` @ `1e13b98` |
-| Sky’s Beauty | `kerryarrindell-web/Skys-beauty-salon-` | Active development branches; named Cloud environment exists | Prepared — copy after Yara Desktop acceptance |
-| Kiki Baby Tracker | `kerryarrindell-web/kiki-baby-tracker` | Deep-blue / motion feature branches | Prepared |
-| Kerry’s Rota & Pay | `kerryarrindell-web/kerrys-rota-pay` | Payroll feature branches; deterministic pay critical | Prepared |
-| My Day | `kerryarrindell-web/-my-day-app` (+ Origin `my-day-bloom`) | Multiple My Day repos exist — confirm active source before copy | Prepared (confirm canonical repo) |
+| Sky’s Beauty | `kerryarrindell-web/Skys-beauty-salon-` | Active development branches; named Cloud environment exists | Prepared under `research/integration/prepared/salon` — **gated** |
+| Kiki Baby Tracker | `kerryarrindell-web/kiki-baby-tracker` | Deep-blue / motion feature branches | Prepared under `research/integration/prepared/kiki` — **gated** |
+| Kerry’s Rota & Pay | `kerryarrindell-web/kerrys-rota-pay` | Payroll feature branches; deterministic pay critical | Prepared under `research/integration/prepared/rota` — **gated** |
+| My Day | **`kerryarrindell-web/-my-day-app`** (canonical) | GitHub Pages prod `xmas-016`; release `bloom-christmas-xmas-016`. Previews are non-canonical. | Prepared package gated; not pushed |
 
 ## Yara pilot contents
 

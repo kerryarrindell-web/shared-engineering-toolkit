@@ -77,5 +77,25 @@
     "branch": "cursor/shared-toolkit-pilot-3c61",
     "commit": "1e13b985b45f29e0ba4d4d02ed54ac9230602a2a"
   },
-  "delegation_task_agent": "bc-d17afc53-72ac-5dd5-8a9c-9e0490b503a4"
+  "delegation_task_agent": "bc-d17afc53-72ac-5dd5-8a9c-9e0490b503a4",
+  "updated_at_utc": "2026-11-29T22:56:42Z",
+  "delegation": {
+    "cloud_routing_fallback": "PASS",
+    "builtin_explore": "OBSERVED",
+    "custom_specialists": "UNVERIFIED",
+    "evidence": "research/evidence/DELEGATION-STATUS-2026-11-29.md"
+  },
+  "ci": {
+    "workflow": "Toolkit verify",
+    "head": "7b70e1e3b8c3a90a7cd5503e1822e73a0917b149",
+    "push_run": 46318664492,
+    "pr_run": 46318669407,
+    "conclusion": "success"
+  },
+  "my_day_canonical": {
+    "repo": "kerryarrindell-web/-my-day-app",
+    "release": "bloom-christmas-xmas-016",
+    "pages": "https://kerryarrindell-web.github.io/-my-day-app/"
+  },
+  "outstanding_yara_replay": "research/outstanding/YARA-REPLAY-BOUNDARY-OUTSTANDING.md"
 }

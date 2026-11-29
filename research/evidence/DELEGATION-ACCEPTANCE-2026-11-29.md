@@ -39,3 +39,7 @@ When project specialists cannot be independently invoked, policy requires an exp
 ## Outstanding physical acceptance
 
 Open the Yara pilot branch `cursor/shared-toolkit-pilot-3c61` in Cursor Desktop and confirm task cards for prompts 1–6. Until then, do not claim full automatic routing for end users.
+
+
+## Status update
+See `DELEGATION-STATUS-2026-11-29.md` for PASS (fallback) / OBSERVED (explore) / UNVERIFIED (custom specialists).
