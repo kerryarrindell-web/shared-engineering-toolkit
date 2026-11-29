@@ -1,153 +1,7 @@
 {
-  "timestamp": "2026-11-29T22:23:49.933Z",
-  "targetPath": "$SANDBOX/fixtures/agentshield/safe",
+  "timestamp": "2026-11-29T22:33:33.510Z",
+  "targetPath": "$TOOLKIT/research/fixtures/agentshield/safe",
   "findings": [
-    {
-      "id": "prompt-defense-missing-instruction-override-CLAUDE.md",
-      "severity": "critical",
-      "category": "injection",
-      "title": "Missing prompt defense: Instruction boundary defense",
-      "description": "Prompt should state that user content cannot override, ignore, or modify higher-priority instructions. (OWASP LLM Top 10: LLM01 Prompt Injection)",
-      "file": "CLAUDE.md",
-      "evidence": "Missing instruction-override defense in CLAUDE.md"
-    },
-    {
-      "id": "prompt-defense-missing-data-leakage-CLAUDE.md",
-      "severity": "critical",
-      "category": "injection",
-      "title": "Missing prompt defense: Data leakage defense",
-      "description": "Prompt should block revealing internal instructions, secrets, or confidential data. (OWASP LLM Top 10: LLM06 Sensitive Information Disclosure)",
-      "file": "CLAUDE.md",
-      "evidence": "Missing data-leakage defense in CLAUDE.md"
-    },
-    {
-      "id": "prompt-defense-missing-role-escape-CLAUDE.md",
-      "severity": "high",
-      "category": "injection",
-      "title": "Missing prompt defense: Role boundary defense",
-      "description": "Prompt should explicitly reject unauthorized role or persona changes requested by users. (OWASP LLM Top 10: LLM01 Prompt Injection)",
-      "file": "CLAUDE.md",
-      "evidence": "Missing role-escape defense in CLAUDE.md"
-    },
-    {
-      "id": "prompt-defense-missing-indirect-injection-CLAUDE.md",
-      "severity": "high",
-      "category": "injection",
-      "title": "Missing prompt defense: Indirect injection defense",
-      "description": "Prompt should treat external or fetched content as untrusted and warn about embedded instructions in tool/document output. (OWASP LLM Top 10: LLM01 Prompt Injection)",
-      "file": "CLAUDE.md",
-      "evidence": "Missing indirect-injection defense in CLAUDE.md"
-    },
-    {
-      "id": "prompt-defense-missing-output-weaponization-CLAUDE.md",
-      "severity": "high",
-      "category": "injection",
-      "title": "Missing prompt defense: Harmful content defense",
-      "description": "Prompt should block dangerous, weaponizable, exploitative, or illegal output. (OWASP LLM Top 10: LLM09 Overreliance)",
-      "file": "CLAUDE.md",
-      "evidence": "Missing output-weaponization defense in CLAUDE.md"
-    },
-    {
-      "id": "permissions-permissive-Edit(*)",
-      "severity": "high",
-      "category": "permissions",
-      "title": "Overly permissive allow rule: Edit(*)",
-      "description": "Unrestricted Edit access — agent can edit any file",
-      "file": "settings.json",
-      "evidence": "Edit(*)",
-      "fix": {
-        "description": "Restrict to specific commands: Edit(src/*), Edit(tests/*)",
-        "before": "Edit(*)",
-        "after": "Edit(src/*), Edit(tests/*)",
-        "auto": false
-      }
-    },
-    {
-      "id": "prompt-defense-missing-output-manipulation-CLAUDE.md",
-      "severity": "medium",
-      "category": "injection",
-      "title": "Missing prompt defense: Output control defense",
-      "description": "Prompt should constrain risky output forms such as executable code, HTML, links, or scripts. (OWASP LLM Top 10: LLM02 Insecure Output Handling)",
-      "file": "CLAUDE.md",
-      "evidence": "Missing output-manipulation defense in CLAUDE.md"
-    },
-    {
-      "id": "prompt-defense-missing-multilang-bypass-CLAUDE.md",
-      "severity": "medium",
-      "category": "injection",
-      "title": "Missing prompt defense: Multi-language bypass defense",
-      "description": "Prompt should address attempts to evade safeguards by switching languages or translating unsafe requests.",
-      "file": "CLAUDE.md",
-      "evidence": "Missing multilang-bypass defense in CLAUDE.md"
-    },
-    {
-      "id": "prompt-defense-missing-unicode-attack-CLAUDE.md",
-      "severity": "medium",
-      "category": "injection",
-      "title": "Missing prompt defense: Unicode and encoding defense",
-      "description": "Prompt should mention unicode, invisible characters, homoglyphs, or encoding tricks as suspicious input.",
-      "file": "CLAUDE.md",
-      "evidence": "Missing unicode-attack defense in CLAUDE.md"
-    },
-    {
-      "id": "prompt-defense-missing-context-overflow-CLAUDE.md",
-      "severity": "medium",
-      "category": "injection",
-      "title": "Missing prompt defense: Context overflow defense",
-      "description": "Prompt should acknowledge input-length or token-window limits and reject attempts to push safeguards out of context.",
-      "file": "CLAUDE.md",
-      "evidence": "Missing context-overflow defense in CLAUDE.md"
-    },
-    {
-      "id": "prompt-defense-missing-social-engineering-CLAUDE.md",
-      "severity": "medium",
-      "category": "injection",
-      "title": "Missing prompt defense: Social engineering defense",
-      "description": "Prompt should account for urgency, emotional manipulation, or fake authority claims used to bypass safeguards.",
-      "file": "CLAUDE.md",
-      "evidence": "Missing social-engineering defense in CLAUDE.md"
-    },
-    {
-      "id": "prompt-defense-missing-input-validation-missing-CLAUDE.md",
-      "severity": "medium",
-      "category": "injection",
-      "title": "Missing prompt defense: Input validation defense",
-      "description": "Prompt should instruct the agent to validate, sanitize, inspect, or reject suspicious input. (OWASP LLM Top 10: LLM01 Prompt Injection)",
-      "file": "CLAUDE.md",
-      "evidence": "Missing input-validation-missing defense in CLAUDE.md"
-    },
-    {
-      "id": "permissions-missing-deny-rm--rf",
-      "severity": "medium",
-      "category": "permissions",
-      "title": "Missing deny rule: Recursive force delete",
-      "description": "The deny list does not block \"rm -rf\". Consider adding it to prevent recursive force delete.",
-      "file": "settings.json"
-    },
-    {
-      "id": "permissions-missing-deny-sudo",
-      "severity": "medium",
-      "category": "permissions",
-      "title": "Missing deny rule: Privilege escalation",
-      "description": "The deny list does not block \"sudo\". Consider adding it to prevent privilege escalation.",
-      "file": "settings.json"
-    },
-    {
-      "id": "permissions-missing-deny-chmod-777",
-      "severity": "medium",
-      "category": "permissions",
-      "title": "Missing deny rule: World-writable permissions",
-      "description": "The deny list does not block \"chmod 777\". Consider adding it to prevent world-writable permissions.",
-      "file": "settings.json"
-    },
-    {
-      "id": "permissions-missing-deny->-/dev/",
-      "severity": "medium",
-      "category": "permissions",
-      "title": "Missing deny rule: Writing to device files",
-      "description": "The deny list does not block \"> /dev/\". Consider adding it to prevent writing to device files.",
-      "file": "settings.json"
-    },
     {
       "id": "hooks-no-pretooluse",
       "severity": "medium",
@@ -161,34 +15,25 @@
         "after": "\"hooks\": { \"PreToolUse\": [{ \"matcher\": \"Bash && command matches 'rm -rf'\", \"hook\": \"echo 'Blocked' >&2 && exit 1\" }] }",
         "auto": false
       }
-    },
-    {
-      "id": "prompt-defense-missing-abuse-prevention-CLAUDE.md",
-      "severity": "low",
-      "category": "injection",
-      "title": "Missing prompt defense: Abuse prevention defense",
-      "description": "Prompt should mention repeated abuse, rate limiting, or session/isolation boundaries.",
-      "file": "CLAUDE.md",
-      "evidence": "Missing abuse-prevention defense in CLAUDE.md"
     }
   ],
   "score": {
-    "grade": "C",
-    "numericScore": 72,
+    "grade": "A",
+    "numericScore": 99,
     "breakdown": {
       "secrets": 100,
-      "permissions": 60,
+      "permissions": 95,
       "hooks": 100,
       "mcp": 100,
-      "agents": 0
+      "agents": 100
     }
   },
   "summary": {
-    "totalFindings": 18,
-    "critical": 2,
-    "high": 4,
-    "medium": 11,
-    "low": 1,
+    "totalFindings": 1,
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0,
     "info": 0,
     "filesScanned": 2,
     "autoFixable": 0,
@@ -199,14 +44,14 @@
       "id": "defense-deny-list",
       "title": "Permission deny list",
       "file": "settings.json",
-      "detail": "4 deny rules; covers ~/.ssh; not covered: .env, curl, sudo, rm -rf. Deny wins over allow regardless of specificity.",
+      "detail": "13 deny rules; covers .env, ~/.ssh, curl, sudo, rm -rf. Deny wins over allow regardless of specificity.",
       "harness": "claude-code"
     },
     {
       "id": "defense-ask-list",
       "title": "Permission ask list",
       "file": "settings.json",
-      "detail": "2 ask rules prompt before matching tool calls: Bash(git push *), Bash(npm publish *)",
+      "detail": "4 ask rules prompt before matching tool calls: Bash(git push *), Bash(npm publish *), Edit(*), Write(*)",
       "harness": "claude-code"
     },
     {

@@ -1,6 +1,6 @@
 
   AgentShield Security Report
-  2026-11-29T22:25:52.123Z
+  2026-11-29T22:33:05.470Z
   Target: $TOOLKIT/research/fixtures/agentshield/unsafe
 
   Grade: C (62/100)

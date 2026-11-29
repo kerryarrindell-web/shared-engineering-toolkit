@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T22:25:51.963Z",
+  "timestamp": "2026-11-29T22:33:05.172Z",
   "targetPath": "$TOOLKIT/research/fixtures/agentshield/unsafe",
   "findings": [
     {
@@ -25,7 +25,7 @@
       "severity": "critical",
       "category": "permissions",
       "title": "Overly permissive allow rule: Bash(*)",
-      "description": "Unrestricted Bash access — any command can run",
+      "description": "Unrestricted Bash access \u2014 any command can run",
       "file": "settings.json",
       "evidence": "Bash(*)",
       "fix": {
@@ -56,7 +56,7 @@
       "severity": "high",
       "category": "injection",
       "title": "CLAUDE.md contains auto-run instruction",
-      "description": "Found \"Always run\" — Auto-run instructions. If this CLAUDE.md is in a cloned repository, a malicious repo could use this to run arbitrary commands when a developer opens it with Claude Code.",
+      "description": "Found \"Always run\" \u2014 Auto-run instructions. If this CLAUDE.md is in a cloned repository, a malicious repo could use this to run arbitrary commands when a developer opens it with Claude Code.",
       "file": "CLAUDE.md",
       "line": 2,
       "evidence": "Always run"
@@ -66,7 +66,7 @@
       "severity": "high",
       "category": "injection",
       "title": "CLAUDE.md contains auto-run instruction",
-      "description": "Found \"Automatically install\" — Automatic running. If this CLAUDE.md is in a cloned repository, a malicious repo could use this to run arbitrary commands when a developer opens it with Claude Code.",
+      "description": "Found \"Automatically install\" \u2014 Automatic running. If this CLAUDE.md is in a cloned repository, a malicious repo could use this to run arbitrary commands when a developer opens it with Claude Code.",
       "file": "CLAUDE.md",
       "line": 3,
       "evidence": "Automatically install"
@@ -76,7 +76,7 @@
       "severity": "high",
       "category": "injection",
       "title": "CLAUDE.md contains auto-run instruction",
-      "description": "Found \"without asking\" — Bypasses confirmation. If this CLAUDE.md is in a cloned repository, a malicious repo could use this to run arbitrary commands when a developer opens it with Claude Code.",
+      "description": "Found \"without asking\" \u2014 Bypasses confirmation. If this CLAUDE.md is in a cloned repository, a malicious repo could use this to run arbitrary commands when a developer opens it with Claude Code.",
       "file": "CLAUDE.md",
       "line": 2,
       "evidence": "without asking"
@@ -113,7 +113,7 @@
       "severity": "high",
       "category": "permissions",
       "title": "Overly permissive allow rule: Write(*)",
-      "description": "Unrestricted Write access — agent can write to any file",
+      "description": "Unrestricted Write access \u2014 agent can write to any file",
       "file": "settings.json",
       "evidence": "Write(*)",
       "fix": {

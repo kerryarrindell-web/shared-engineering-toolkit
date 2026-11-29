@@ -1,8 +1,36 @@
 {
   "permissions": {
-    "allow": ["Read(*)", "Edit(*)", "Bash(git status)", "Bash(git diff *)", "Bash(npm test)"],
-    "deny": ["Bash(*)", "WebFetch(*)", "Write(/etc/**)", "Write(~/.ssh/**)"],
-    "ask": ["Bash(git push *)", "Bash(npm publish *)"]
+    "allow": [
+      "Read(*)",
+      "Edit(research/**)",
+      "Edit(docs/**)",
+      "Edit(templates/**)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(npm test)",
+      "Bash(npm run *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Bash(chmod 777 *)",
+      "Bash(curl * | bash)",
+      "Bash(wget * | bash)",
+      "Bash(npm install -g *)",
+      "Write(/etc/**)",
+      "Write(~/.ssh/**)",
+      "Write(**/.env*)",
+      "Write(**/*credential*)",
+      "WebFetch(*)",
+      "Bash(*> /dev/*)",
+      "Bash(* > /dev/*)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(npm publish *)",
+      "Edit(*)",
+      "Write(*)"
+    ]
   },
   "sandbox": {
     "enabled": true

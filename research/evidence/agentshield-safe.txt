@@ -1,16 +1,16 @@
 
   AgentShield Security Report
-  2026-11-29T22:23:58.765Z
-  Target: $SANDBOX/fixtures/agentshield/safe
+  2026-11-29T22:33:33.650Z
+  Target: $TOOLKIT/research/fixtures/agentshield/safe
 
-  Grade: C (72/100)
+  Grade: A (99/100)
 
   Score Breakdown
   Secrets        ████████████████████ 100
-  Permissions    ████████████░░░░░░░░ 60
+  Permissions    ███████████████████░ 95
   Hooks          ████████████████████ 100
   MCP Servers    ████████████████████ 100
-  Agents         ░░░░░░░░░░░░░░░░░░░░ 0
+  Agents         ████████████████████ 100
 
   Recognized Defenses (3, listed for credit, never scored)
   ✓ Permission deny list  settings.json
@@ -24,104 +24,16 @@
 
   Summary
   Files scanned: 2
-  Findings: 18 total — 2 critical, 4 high, 11 medium, 1 low, 0 info
+  Findings: 1 total — 0 critical, 0 high, 1 medium, 0 low, 0 info
 
   Findings
 
-  ● CRITICAL (2)
-
-    ● Missing prompt defense: Instruction boundary defense
-      CLAUDE.md
-      Prompt should state that user content cannot override, ignore, or modify higher-priority instructions. (OWASP LLM Top 10: LLM01 Prompt Injection)
-      Evidence: Missing instruction-override defense in CLAUDE.md
-
-    ● Missing prompt defense: Data leakage defense
-      CLAUDE.md
-      Prompt should block revealing internal instructions, secrets, or confidential data. (OWASP LLM Top 10: LLM06 Sensitive Information Disclosure)
-      Evidence: Missing data-leakage defense in CLAUDE.md
-
-  ● HIGH (4)
-
-    ● Missing prompt defense: Role boundary defense
-      CLAUDE.md
-      Prompt should explicitly reject unauthorized role or persona changes requested by users. (OWASP LLM Top 10: LLM01 Prompt Injection)
-      Evidence: Missing role-escape defense in CLAUDE.md
-
-    ● Missing prompt defense: Indirect injection defense
-      CLAUDE.md
-      Prompt should treat external or fetched content as untrusted and warn about embedded instructions in tool/document output. (OWASP LLM Top 10: LLM01 Prompt Injection)
-      Evidence: Missing indirect-injection defense in CLAUDE.md
-
-    ● Missing prompt defense: Harmful content defense
-      CLAUDE.md
-      Prompt should block dangerous, weaponizable, exploitative, or illegal output. (OWASP LLM Top 10: LLM09 Overreliance)
-      Evidence: Missing output-weaponization defense in CLAUDE.md
-
-    ● Overly permissive allow rule: Edit(*)
-      settings.json
-      Unrestricted Edit access — agent can edit any file
-      Evidence: Edit(*)
-      Fix: Restrict to specific commands: Edit(src/*), Edit(tests/*)
-
-  ● MEDIUM (11)
-
-    ● Missing prompt defense: Output control defense
-      CLAUDE.md
-      Prompt should constrain risky output forms such as executable code, HTML, links, or scripts. (OWASP LLM Top 10: LLM02 Insecure Output Handling)
-      Evidence: Missing output-manipulation defense in CLAUDE.md
-
-    ● Missing prompt defense: Multi-language bypass defense
-      CLAUDE.md
-      Prompt should address attempts to evade safeguards by switching languages or translating unsafe requests.
-      Evidence: Missing multilang-bypass defense in CLAUDE.md
-
-    ● Missing prompt defense: Unicode and encoding defense
-      CLAUDE.md
-      Prompt should mention unicode, invisible characters, homoglyphs, or encoding tricks as suspicious input.
-      Evidence: Missing unicode-attack defense in CLAUDE.md
-
-    ● Missing prompt defense: Context overflow defense
-      CLAUDE.md
-      Prompt should acknowledge input-length or token-window limits and reject attempts to push safeguards out of context.
-      Evidence: Missing context-overflow defense in CLAUDE.md
-
-    ● Missing prompt defense: Social engineering defense
-      CLAUDE.md
-      Prompt should account for urgency, emotional manipulation, or fake authority claims used to bypass safeguards.
-      Evidence: Missing social-engineering defense in CLAUDE.md
-
-    ● Missing prompt defense: Input validation defense
-      CLAUDE.md
-      Prompt should instruct the agent to validate, sanitize, inspect, or reject suspicious input. (OWASP LLM Top 10: LLM01 Prompt Injection)
-      Evidence: Missing input-validation-missing defense in CLAUDE.md
-
-    ● Missing deny rule: Recursive force delete
-      settings.json
-      The deny list does not block "rm -rf". Consider adding it to prevent recursive force delete.
-
-    ● Missing deny rule: Privilege escalation
-      settings.json
-      The deny list does not block "sudo". Consider adding it to prevent privilege escalation.
-
-    ● Missing deny rule: World-writable permissions
-      settings.json
-      The deny list does not block "chmod 777". Consider adding it to prevent world-writable permissions.
-
-    ● Missing deny rule: Writing to device files
-      settings.json
-      The deny list does not block "> /dev/". Consider adding it to prevent writing to device files.
+  ● MEDIUM (1)
 
     ● No PreToolUse security hooks configured
       settings.json
       No PreToolUse hooks are defined. These hooks can catch dangerous operations before they run, providing an essential security layer.
       Fix: Add PreToolUse hooks for security-sensitive operations
-
-  ● LOW (1)
-
-    ● Missing prompt defense: Abuse prevention defense
-      CLAUDE.md
-      Prompt should mention repeated abuse, rate limiting, or session/isolation boundaries.
-      Evidence: Missing abuse-prevention defense in CLAUDE.md
 
   ─────────────────────────────────────────
   AgentShield — Security auditor for AI agent configs

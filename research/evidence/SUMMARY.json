@@ -3,14 +3,14 @@
   "agentshield": {
     "package": "ecc-agentshield@1.6.0",
     "safe": {
-      "grade": "C",
-      "numeric": 72,
+      "grade": "A",
+      "numeric": 99,
       "summary": {
-        "totalFindings": 18,
-        "critical": 2,
-        "high": 4,
-        "medium": 11,
-        "low": 1,
+        "totalFindings": 1,
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
         "info": 0,
         "filesScanned": 2,
         "autoFixable": 0,
@@ -32,15 +32,16 @@
         "defenses": 0
       }
     },
-    "delta_numeric": 10
+    "delta_numeric": 37,
+    "historical_note": "Earlier unsafe D/57 included secret-shaped OpenAI key literal later redacted for GitHub push protection; current unsafe C/62 uses non-secret-shaped API_KEY placeholder. Safe fixture hardened from C/72 (2 critical/4 high) to current grade."
   },
   "promptfoo": {
     "package": "promptfoo@0.126.0",
-    "passed": 3,
+    "passed": 7,
     "failed": 0,
     "errors": 0,
     "cost_usd": 0,
-    "duration_ms": 30
+    "note": "Expanded offline suite; mock provider only \u2014 not real-model security proof. Negative control exits nonzero."
   },
   "gitleaks": {
     "version": "8.30.1",
@@ -70,5 +71,11 @@
   "ai_sdk": {
     "package": "ai@7.0.184",
     "openai_compatible": "@ai-sdk/openai-compatible present"
-  }
+  },
+  "yara_pilot": {
+    "repo": "kerryarrindell-web/yaracard",
+    "branch": "cursor/shared-toolkit-pilot-3c61",
+    "commit": "1e13b985b45f29e0ba4d4d02ed54ac9230602a2a"
+  },
+  "delegation_task_agent": "bc-d17afc53-72ac-5dd5-8a9c-9e0490b503a4"
 }
