@@ -2,7 +2,7 @@
 
 Date: 2026-11-29 (Europe/London)  
 Toolkit source checkpoint reconciled: `d1b320a5144421ad6c4093631012dc00c84a4e4b`  
-Toolkit completion tip:  @ 
+Toolkit completion tip:  @  (see git tip; self-SHA may lag one docs commit)
 Costs: **$0** (no paid services, no production deploy, no merges)
 
 ## 1. Corrected Yara baseline
