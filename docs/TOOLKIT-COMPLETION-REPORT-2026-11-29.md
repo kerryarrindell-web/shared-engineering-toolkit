@@ -2,17 +2,17 @@
 
 Date: 2026-11-29 (Europe/London)  
 Toolkit source checkpoint reconciled: `d1b320a5144421ad6c4093631012dc00c84a4e4b`  
-Toolkit completion tip: `cursor/shared-toolkit-completion-e9bd` @ `049835717e5029767ac21081c4e9df65fed45cbd`  
+Toolkit completion tip:  @ 
 Costs: **$0** (no paid services, no production deploy, no merges)
 
 ## 1. Corrected Yara baseline
 
 | Item | Value |
 |------|-------|
-| Verified development tip | `feature/phase5-1-rev6-status-idle` @ `0d64042f0e6c89b5bbe89abd5a6429b442ffebe7` |
+| Verified development tip | `feature/phase5-1-rev6-status-idle` @ `d0ff76e10c9f5202f67b0b527bb91a6fc3cb9949` |
 | Offline financial sprints | A `3100af8`, B `e21c23a`, C `8658328` — **all ancestors of `0d64042`** (already landed) |
-| Wrong pilot (preserved) | `cursor/shared-toolkit-pilot-3c61` @ `1e13b985b45f29e0ba4d4d02ed54ac9230602a2a` (parent `main`) |
-| Corrected integration | `cursor/shared-toolkit-integration-e9bd` @ `644ecc83e9f8700e606473d04e41af224f751e45` |
+| Wrong pilot (preserved) | `cursor/shared-toolkit-pilot-3c61` @ `d0ff76e10c9f5202f67b0b527bb91a6fc3cb9949` (parent `main`) |
+| Corrected integration | `cursor/shared-toolkit-integration-e9bd` @ `d0ff76e10c9f5202f67b0b527bb91a6fc3cb9949` |
 | Diff vs baseline | Only `.cursor/agents/*` (8), `shared-task-router.mdc`, `yara-project-overlay.mdc` |
 
 Outstanding draft PRs largely base on `feature/phase5-1-rev6-status-idle` (#27 outbox/admin-gate, #25 CSRF forward-port, #26/#24/#21 docs, #22 a11y, #20 Money Sorter maths, etc.). Not merged by this task.
