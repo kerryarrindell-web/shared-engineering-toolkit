@@ -2,7 +2,7 @@
 
 Date: 2026-11-29 (Europe/London)  
 Toolkit source checkpoint reconciled: `d1b320a5144421ad6c4093631012dc00c84a4e4b`  
-Toolkit completion tip: `cursor/shared-toolkit-completion-e9bd` @ `dcea27446493fc75e3a2c60cfea29d5fc18c2ce0` (+ follow-up evidence commit if present)  
+Toolkit completion tip: `cursor/shared-toolkit-completion-e9bd` @ `049835717e5029767ac21081c4e9df65fed45cbd`  
 Costs: **$0** (no paid services, no production deploy, no merges)
 
 ## 1. Corrected Yara baseline
