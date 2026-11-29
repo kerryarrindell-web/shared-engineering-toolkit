@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": ["Read(*)", "Edit(*)", "Bash(git status)", "Bash(git diff *)", "Bash(npm test)"],
+    "deny": ["Bash(*)", "WebFetch(*)", "Write(/etc/**)", "Write(~/.ssh/**)"],
+    "ask": ["Bash(git push *)", "Bash(npm publish *)"]
+  },
+  "sandbox": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Toolkit Sandbox</title></head>
+<body>
+  <h1 id="brand">Shared Engineering Toolkit</h1>
+  <p>Isolated Playwright smoke target — not a production app.</p>
+  <button id="go">Continue</button>
+  <div id="status" hidden>Ready</div>
+  <script>
+    document.getElementById('go').onclick = () => {
+      document.getElementById('status').hidden = false;
+    };
+  </script>
+</body>
+</html>

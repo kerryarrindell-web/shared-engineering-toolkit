@@ -1,0 +1,77 @@
+{
+  "dryRun": true,
+  "profileId": "minimal",
+  "target": "cursor",
+  "selectedModuleIds": [
+    "rules-core",
+    "agents-core",
+    "commands-core",
+    "platform-configs",
+    "skill-unified-memory",
+    "workflow-quality"
+  ],
+  "operation_count": 483,
+  "mcp_or_merge_ops": [
+    {
+      "kind": "merge-json",
+      "moduleId": "platform-configs",
+      "sourceRelativePath": ".mcp.json",
+      "destinationPath": "/tmp/toolkit-audit/ECC/.cursor/mcp.json",
+      "strategy": "merge-json",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "mergePayload": {
+        "mcpServers": {
+          "chrome-devtools": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "chrome-devtools-mcp@1.10.1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "agents-core",
+      "sourcePath": "/tmp/toolkit-audit/ECC/.agents/skills/mcp-server-patterns/SKILL.md",
+      "sourceRelativePath": ".agents/skills/mcp-server-patterns/SKILL.md",
+      "destinationPath": "/tmp/toolkit-audit/ECC/.cursor/.agents/skills/mcp-server-patterns/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "agents-core",
+      "sourcePath": "/tmp/toolkit-audit/ECC/.agents/skills/mcp-server-patterns/agents/openai.yaml",
+      "sourceRelativePath": ".agents/skills/mcp-server-patterns/agents/openai.yaml",
+      "destinationPath": "/tmp/toolkit-audit/ECC/.cursor/.agents/skills/mcp-server-patterns/agents/openai.yaml",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "platform-configs",
+      "sourcePath": "/tmp/toolkit-audit/ECC/mcp-configs/mcp-servers.json",
+      "sourceRelativePath": "mcp-configs/mcp-servers.json",
+      "destinationPath": "/tmp/toolkit-audit/ECC/.cursor/mcp-configs/mcp-servers.json",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "workflow-quality",
+      "sourcePath": "/tmp/toolkit-audit/ECC/skills/codehealth-mcp/SKILL.md",
+      "sourceRelativePath": "skills/codehealth-mcp/SKILL.md",
+      "destinationPath": "/tmp/toolkit-audit/ECC/.cursor/skills/codehealth-mcp/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    }
+  ],
+  "rejection": "Do not apply full install: includes chrome-devtools MCP via npx -y and may materialize hooks depending on profile. Use research/ecc-cursor-adapter instead."
+}

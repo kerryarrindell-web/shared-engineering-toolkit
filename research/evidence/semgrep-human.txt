@@ -1,0 +1,42 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 3 files tracked by git with 2 Code rules:
+  Scanning 2 files with 2 js rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2 (2 blocking)
+ • Rules run: 2
+ • Targets scanned: 2
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 2 rules on 2 files: 2 findings.
+                   
+                   
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+                                                 
+    $SANDBOX/fixtures/semgrep/vuln.js
+   ❯❯❱ tmp.toolkit-sandbox.fixtures.semgrep.synth-child-process-exec
+          ❰❰ Blocking ❱❱
+          Synthetic finding — child_process.exec usage
+                                                      
+            3┆ exec('echo ' + name, function (err, stdout) {
+            4┆   console.log(stdout);
+            5┆ });
+   
+    ❯❱ tmp.toolkit-sandbox.fixtures.semgrep.synth-sql-string-concat
+          ❰❰ Blocking ❱❱
+          Synthetic finding — SQL string concatenation starting with
+          SELECT                                                    
+                                                                    
+            8┆ const sql = "SELECT " + "* FROM users WHERE name =
+               '" + q + "'";                                     
+

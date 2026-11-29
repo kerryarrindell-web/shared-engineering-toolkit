@@ -1,0 +1,12 @@
+# Ollama hardware compatibility assessment
+date_utc=2026-11-29T22:24:03Z
+cpu_cores=4
+mem_total_gb=15.6
+mem_available_gb=4.5
+arch=x86_64
+gpu=none
+ollama_binary=none
+pinned_release=v0.40.19
+license=MIT
+model_download=SKIPPED_BY_POLICY
+recommendation=CPU-only ~16GB RAM sandbox: suitable only for tiny models after explicit approval. Do not curl|sh install.sh without checksum verification. Large models blocked.

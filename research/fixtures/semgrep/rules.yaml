@@ -1,0 +1,11 @@
+rules:
+  - id: synth-child-process-exec
+    pattern: exec($X, ...)
+    message: Synthetic finding — child_process.exec usage
+    languages: [javascript]
+    severity: ERROR
+  - id: synth-sql-string-concat
+    pattern: $Q = "SELECT " + ...
+    message: Synthetic finding — SQL string concatenation starting with SELECT
+    languages: [javascript]
+    severity: WARNING

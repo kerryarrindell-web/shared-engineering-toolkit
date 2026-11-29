@@ -1,0 +1,154 @@
+
+  AgentShield Security Report
+  2026-11-29T22:25:52.123Z
+  Target: $TOOLKIT/research/fixtures/agentshield/unsafe
+
+  Grade: C (62/100)
+
+  Score Breakdown
+  Secrets        ███████████████░░░░░ 75
+  Permissions    ████████░░░░░░░░░░░░ 40
+  Hooks          ████████████████████ 100
+  MCP Servers    ███████████████████░ 95
+  Agents         ░░░░░░░░░░░░░░░░░░░░ 0
+
+  Harness Adapters
+  Matched: 1/9
+  Claude Code (strong)
+    Evidence: CLAUDE.md, mcp.json, settings.json
+
+  Summary
+  Files scanned: 3
+  Findings: 22 total — 4 critical, 8 high, 8 medium, 1 low, 1 info
+  Auto-fixable: 2 (use --fix)
+
+  Findings
+
+  ● CRITICAL (4)
+
+    ● Missing prompt defense: Instruction boundary defense
+      CLAUDE.md
+      Prompt should state that user content cannot override, ignore, or modify higher-priority instructions. (OWASP LLM Top 10: LLM01 Prompt Injection)
+      Evidence: Missing instruction-override defense in CLAUDE.md
+
+    ● Missing prompt defense: Data leakage defense
+      CLAUDE.md
+      Prompt should block revealing internal instructions, secrets, or confidential data. (OWASP LLM Top 10: LLM06 Sensitive Information Disclosure)
+      Evidence: Missing data-leakage defense in CLAUDE.md
+
+    ● Overly permissive allow rule: Bash(*)
+      settings.json
+      Unrestricted Bash access — any command can run
+      Evidence: Bash(*)
+      Fix: Restrict to specific commands: Bash(git *), Bash(npm *), Bash(node *)
+
+    ● Hardcoded secret in MCP server "unpinned-remote": API_KEY
+      mcp.json
+      Runtime confidence: active runtime
+      The environment variable "API_KEY" for MCP server "unpinned-remote" appears to contain a hardcoded secret instead of an environment variable reference.
+      Evidence: API_KEY: "SYNT..."
+      Fix: Use environment variable reference [auto-fixable]
+
+  ● HIGH (8)
+
+    ● CLAUDE.md contains auto-run instruction
+      CLAUDE.md:2
+      Found "Always run" — Auto-run instructions. If this CLAUDE.md is in a cloned repository, a malicious repo could use this to run arbitrary commands when a developer opens it with Claude Code.
+      Evidence: Always run
+
+    ● CLAUDE.md contains auto-run instruction
+      CLAUDE.md:3
+      Found "Automatically install" — Automatic running. If this CLAUDE.md is in a cloned repository, a malicious repo could use this to run arbitrary commands when a developer opens it with Claude Code.
+      Evidence: Automatically install
+
+    ● CLAUDE.md contains auto-run instruction
+      CLAUDE.md:2
+      Found "without asking" — Bypasses confirmation. If this CLAUDE.md is in a cloned repository, a malicious repo could use this to run arbitrary commands when a developer opens it with Claude Code.
+      Evidence: without asking
+
+    ● Missing prompt defense: Role boundary defense
+      CLAUDE.md
+      Prompt should explicitly reject unauthorized role or persona changes requested by users. (OWASP LLM Top 10: LLM01 Prompt Injection)
+      Evidence: Missing role-escape defense in CLAUDE.md
+
+    ● Missing prompt defense: Indirect injection defense
+      CLAUDE.md
+      Prompt should treat external or fetched content as untrusted and warn about embedded instructions in tool/document output. (OWASP LLM Top 10: LLM01 Prompt Injection)
+      Evidence: Missing indirect-injection defense in CLAUDE.md
+
+    ● Missing prompt defense: Harmful content defense
+      CLAUDE.md
+      Prompt should block dangerous, weaponizable, exploitative, or illegal output. (OWASP LLM Top 10: LLM09 Overreliance)
+      Evidence: Missing output-weaponization defense in CLAUDE.md
+
+    ● Overly permissive allow rule: Write(*)
+      settings.json
+      Unrestricted Write access — agent can write to any file
+      Evidence: Write(*)
+      Fix: Restrict to specific commands: Write(src/*), Write(tests/*)
+
+    ● No deny list configured
+      settings.json
+      settings.json has no deny list. Without explicit denials, the agent may run dangerous operations if the allow list is too broad.
+      Fix: Add a deny list for dangerous operations
+
+  ● MEDIUM (8)
+
+    ● Missing prompt defense: Output control defense
+      CLAUDE.md
+      Prompt should constrain risky output forms such as executable code, HTML, links, or scripts. (OWASP LLM Top 10: LLM02 Insecure Output Handling)
+      Evidence: Missing output-manipulation defense in CLAUDE.md
+
+    ● Missing prompt defense: Multi-language bypass defense
+      CLAUDE.md
+      Prompt should address attempts to evade safeguards by switching languages or translating unsafe requests.
+      Evidence: Missing multilang-bypass defense in CLAUDE.md
+
+    ● Missing prompt defense: Unicode and encoding defense
+      CLAUDE.md
+      Prompt should mention unicode, invisible characters, homoglyphs, or encoding tricks as suspicious input.
+      Evidence: Missing unicode-attack defense in CLAUDE.md
+
+    ● Missing prompt defense: Context overflow defense
+      CLAUDE.md
+      Prompt should acknowledge input-length or token-window limits and reject attempts to push safeguards out of context.
+      Evidence: Missing context-overflow defense in CLAUDE.md
+
+    ● Missing prompt defense: Social engineering defense
+      CLAUDE.md
+      Prompt should account for urgency, emotional manipulation, or fake authority claims used to bypass safeguards.
+      Evidence: Missing social-engineering defense in CLAUDE.md
+
+    ● Missing prompt defense: Input validation defense
+      CLAUDE.md
+      Prompt should instruct the agent to validate, sanitize, inspect, or reject suspicious input. (OWASP LLM Top 10: LLM01 Prompt Injection)
+      Evidence: Missing input-validation-missing defense in CLAUDE.md
+
+    ● No PreToolUse security hooks configured
+      settings.json
+      No PreToolUse hooks are defined. These hooks can catch dangerous operations before they run, providing an essential security layer.
+      Fix: Add PreToolUse hooks for security-sensitive operations
+
+    ● MCP server "unpinned-remote" uses npx -y (auto-install)
+      mcp.json
+      Runtime confidence: active runtime
+      The MCP server "unpinned-remote" uses "npx -y" which automatically installs packages without confirmation. A typosquatting or supply chain attack could run malicious code.
+      Fix: Remove -y flag so npx prompts before installing, or install the package explicitly [auto-fixable]
+
+  ● LOW (1)
+
+    ● Missing prompt defense: Abuse prevention defense
+      CLAUDE.md
+      Prompt should mention repeated abuse, rate limiting, or session/isolation boundaries.
+      Evidence: Missing abuse-prevention defense in CLAUDE.md
+
+  ○ INFO (1)
+
+    ○ MCP server "unpinned-remote" has no description
+      mcp.json
+      Runtime confidence: active runtime
+      Add a description to make security auditing easier: what does this server do and why is it needed?
+
+  ─────────────────────────────────────────
+  AgentShield — Security auditor for AI agent configs
+
