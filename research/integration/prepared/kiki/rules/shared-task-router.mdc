@@ -21,5 +21,10 @@ Do not run every role by default. Prefer the minimum specialist set for the clas
 ## Safety
 No production access, paid APIs or external data transfers; use isolated synthetic fixtures and actual enforced permissions. Respect budget and stop before unapproved charges. No deployment or merge without applicable approvals. Yara beta is last after roadmap completion and adversarial testing.
 
-## Fallback
-If native subagent delegation is unavailable or fails, explicitly report it and perform the review in the parent context; do not claim independent verification. Report actual invoked roles, tools, tests, failures and blockers. Never invent evidence.
+## Fallback (accepted operational path)
+Verified in-parent specialist routing is an accepted operational fallback when native custom-specialist invocation is unavailable, unverified on Desktop, or fails.
+Independent custom specialist invocation remains optional pending actual Desktop capability verification.
+Do not claim independent agent execution unless invocation evidence exists (task card / subagent id / tool record).
+If delegation is unavailable, explicitly report fallback and perform the classified specialist reviews in the parent context.
+Report actual invoked roles, tools, tests, failures and blockers. Never invent evidence.
+Before relying on routing, verify that `.cursor/rules/shared-task-router.mdc` and the project overlay are present and loaded in the relevant workspace.
