@@ -4,15 +4,16 @@ Date: 2026-11-29 (Europe/London). Toolkit branch: `research/ecc-ai-toolkit-20261
 
 ## 1. Routing / delegation evidence
 
-See `research/evidence/DELEGATION-STATUS-2026-11-29.md`.
+See `research/evidence/DELEGATION-STATUS-2026-11-29.md` and `DESKTOP-ACCEPTANCE-RESULTS.md`.
 
-- Cloud automatic routing **PASS (fallback mode)**.
+- Local Desktop automatic routing + independent parallel custom specialists **PASS** (Yara @ `644ecc8`).
+- Cloud automatic routing **PASS (fallback mode, retained)**.
 - Built-in Explorer **observed**.
-- Independent custom specialists **unverified** (Task API rejects custom type names in this Cloud environment).
+- Cloud custom Task types remain **limited** (fallback required there).
 
 ## 2. Yara replay findings → outstanding work
 
-Saved in `research/outstanding/YARA-REPLAY-BOUNDARY-OUTSTANDING.md` (YR-01…YR-05). **Not implemented.**
+Saved in `research/outstanding/YARA-REPLAY-BOUNDARY-OUTSTANDING.md` (Pass A YR-01…YR-05, Pass B F1–F9, Pass C C1–C8). **Not implemented.**
 
 ## 3. Toolkit CI
 

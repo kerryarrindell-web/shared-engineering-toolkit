@@ -9,10 +9,10 @@ Costs: **$0** (no paid services, no production deploy, no merges)
 
 | Item | Value |
 |------|-------|
-| Verified development tip | `feature/phase5-1-rev6-status-idle` @ `d0ff76e10c9f5202f67b0b527bb91a6fc3cb9949` |
+| Verified development tip | `feature/phase5-1-rev6-status-idle` @ `0d64042f0e6c89b5bbe89abd5a6429b442ffebe7` |
 | Offline financial sprints | A `3100af8`, B `e21c23a`, C `8658328` — **all ancestors of `0d64042`** (already landed) |
-| Wrong pilot (preserved) | `cursor/shared-toolkit-pilot-3c61` @ `d0ff76e10c9f5202f67b0b527bb91a6fc3cb9949` (parent `main`) |
-| Corrected integration | `cursor/shared-toolkit-integration-e9bd` @ `d0ff76e10c9f5202f67b0b527bb91a6fc3cb9949` |
+| Wrong pilot (preserved) | `cursor/shared-toolkit-pilot-3c61` @ `1e13b98` (parent `main`) |
+| Corrected integration | `cursor/shared-toolkit-integration-e9bd` @ `644ecc83e9f8700e606473d04e41af224f751e45` (parent `0d64042`) |
 | Diff vs baseline | Only `.cursor/agents/*` (8), `shared-task-router.mdc`, `yara-project-overlay.mdc` |
 
 Outstanding draft PRs largely base on `feature/phase5-1-rev6-status-idle` (#27 outbox/admin-gate, #25 CSRF forward-port, #26/#24/#21 docs, #22 a11y, #20 Money Sorter maths, etc.). Not merged by this task.
@@ -43,9 +43,10 @@ On every integration tip:
 
 | Claim | Status |
 |-------|--------|
-| Independent custom specialist invocation | **Unverified** — no Desktop invocation evidence; remains optional |
-| In-parent specialist routing | **Accepted operational fallback** per revised policy |
-| Prior replay assessment environment | In-parent only; eight agents / router were **not** loaded in that Cloud session |
+| Independent custom specialist invocation (Desktop) | **PASS** — see `research/evidence/DESKTOP-ACCEPTANCE-RESULTS.md` (Yara @ `644ecc8`; agent IDs recorded). Supersedes earlier “unverified” row for Desktop only. |
+| In-parent specialist routing | **Accepted operational fallback** (retained for Cloud / unavailable Task types) |
+| Cloud custom Task types | **Limited** — platform enum may reject project agent names; fallback required |
+| Prior Cloud replay assessment environment | In-parent only at that time; Desktop later verified independent specialists |
 
 ## 5. CI and regression results
 
@@ -65,18 +66,20 @@ No production CI merges. Remote branches may trigger GitHub Actions on push; res
 
 ## 6. Remaining security risks (not fixed here)
 
-Consolidated in `research/outstanding/YARA-REPLAY-BOUNDARY-OUTSTANDING.md`:
+Consolidated in `research/outstanding/YARA-REPLAY-BOUNDARY-OUTSTANDING.md` (Pass A + B + C; no downgrades without evidence):
 
-- **High:** F1/F2 lifecycle confirmation failures; YR-01 persistent unconfirmed intents
-- **Medium:** F3 HB-5 guard gaps; F4 ACTIVE-before-DEFINER race; F5 pot CLOSED-wallet; F6 whole-GYD HTTP-only; YR-02/F7 rate limiting; YR-03 webhook boundary
-- **Low / residual:** F8 pot-create defense-in-depth; F9 R1 DEFINER residual; YR-04 client fingerprint majors; YR-05 device TXN/NET coverage
+- **High:** F1/F2 lifecycle confirmation failures; YR-01 persistent unconfirmed intents; C1 hosted privilege cutover STOPPED; C2 SYSTEM null acting-owner outflow skip; C3 no journal RLS / global idempotency read
+- **Medium:** F3 HB-5 guard gaps; F4 ACTIVE-before-DEFINER race; F5 pot CLOSED-wallet; F6 whole-GYD HTTP-only; YR-02/F7 rate limiting; YR-03 webhook boundary; C4 outbox uniqueness; C5 concurrent reversal contract; C6 replay AuthZ non-recheck
+- **Low / residual / coverage:** F8 pot-create defense-in-depth; F9 R1 DEFINER residual; YR-04 client fingerprint majors; YR-05 device TXN/NET; C7/C8 kernel/HTTP retry coverage gaps
 
 ## 7. Outstanding blockers
 
-1. Desktop independent-invocation PASS evidence still absent (optional; does not block in-parent fallback).
+1. Desktop independent-invocation — **PASS recorded** (`DESKTOP-ACCEPTANCE-RESULTS.md`); Cloud fallback still required in limited environments.
 2. Financial integrity fixes explicitly deferred — must not ship from toolkit branches.
-3. No merge/deploy of integration branches without separate approval.
+3. No merge/deploy of integration branches without separate approval (draft PRs + final report).
 4. Yara beta still gated on roadmap completion + adversarial security testing.
+
+See also `docs/TOOLKIT-FINAL-ACCEPTANCE-REPORT-2026-11-29.md`.
 
 ## 8. Constraints respected
 

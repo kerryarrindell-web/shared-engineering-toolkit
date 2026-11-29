@@ -36,10 +36,11 @@ When project specialists cannot be independently invoked, policy requires an exp
 | Independence | None | Independent when Desktop/Cloud loads `.cursor/agents`; else fallback |
 | Proof in this run | N/A | Config + platform Task classification evidence; **Desktop card proof outstanding** |
 
-## Outstanding physical acceptance
+## Outstanding physical acceptance — closed for Desktop routing
 
-Open the Yara pilot branch `cursor/shared-toolkit-pilot-3c61` in Cursor Desktop and confirm task cards for prompts 1–6. Until then, do not claim full automatic routing for end users.
+**Closed 2026-11-29:** Local Desktop PASS on corrected Yara integration `cursor/shared-toolkit-integration-e9bd` @ `644ecc8` (not the historical pilot). Evidence: `DESKTOP-ACCEPTANCE-RESULTS.md` — three independent native Task agent IDs; no fallback required.
 
+Do not re-run unless router/agents change. Cloud custom-type limitations remain (fallback retained).
 
 ## Status update
-See `DELEGATION-STATUS-2026-11-29.md` for PASS (fallback) / OBSERVED (explore) / UNVERIFIED (custom specialists).
+See `DELEGATION-STATUS-2026-11-29.md` for Desktop PASS (routing + parallel custom specialists), Cloud fallback PASS (retained), and environment limitations.

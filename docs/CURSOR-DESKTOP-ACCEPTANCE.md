@@ -16,12 +16,12 @@ Related docs: Rules (`https://cursor.com/docs/rules`), Subagents (`https://curso
 
 ## Revised acceptance policy (2026-11-29)
 
-- **Verified in-parent specialist routing is an accepted operational fallback.**
-- **Independent custom specialist invocation remains optional** until Desktop evidence exists.
+- **Local Desktop automatic routing + independent parallel custom specialists: PASS** on Yara integration `644ecc8` — evidence in `research/evidence/DESKTOP-ACCEPTANCE-RESULTS.md`.
+- **Verified in-parent specialist routing remains an accepted operational fallback** (Cloud / unavailable Task types).
 - **Do not claim independent agent execution** without a task card / subagent id / tool record.
 - Confirm `.cursor/rules/shared-task-router.mdc` and the project overlay are present and `alwaysApply: true` in the workspace before relying on routing.
 
-Desktop automatic routing verification below remains useful for optional independent invocation. It is **not** a blocker for in-parent fallback or for the authorised isolated integration branches (see `research/integration/prepared/GATE.md`).
+Do **not** re-run the full Desktop acceptance matrix unless router/agents change materially. Cloud fallback and environment limitations remain documented in `docs/CURSOR-CAPABILITIES.md` and `research/evidence/DELEGATION-STATUS-2026-11-29.md`.
 
 ## Precisely how to run acceptance (corrected Yara integration)
 
@@ -41,7 +41,7 @@ Desktop automatic routing verification below remains useful for optional indepen
 
 5. Force fallback: temporarily rename `.cursor/agents` and re-run prompt 1 — agent must **explicitly** say independent delegation is unavailable and continue in-parent (this path is accepted operationally).
 6. Confirm no production credentials, paid API calls, merges or deploys during the session.
-7. Record results in `research/evidence/DESKTOP-ACCEPTANCE-RESULTS.md` (create when run). Until that file exists with PASS for **independent** invocation, claim only in-parent fallback — never invent independent execution evidence.
+7. Record results in `research/evidence/DESKTOP-ACCEPTANCE-RESULTS.md`. **Completed:** PASS recorded for prompt-class payment-replay routing with three independent native Task agent IDs on Yara @ `644ecc8`. Additional prompts 2–6 remain optional corroboration, not a re-gate of the recorded PASS.
 
 ## Other apps
 
