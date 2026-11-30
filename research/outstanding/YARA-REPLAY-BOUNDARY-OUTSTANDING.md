@@ -87,3 +87,13 @@ Atomic posting + fingerprint uniqueness; DEFINER ownership for outflows when act
 - No merge of integration branches without separate approval.
 - No production deploy; no paid services; no secret exposure.
 - Outstanding draft product PRs on development remain separate workstreams.
+
+## Remediation in progress (2026-11-30)
+
+Yara product PR addressing **F1 / F2 / F5** (not closed until merged + verified):
+
+- https://github.com/kerryarrindell-web/yaracard/pull/46
+- Branch `fix/replay-confirmation-lifecycle-f1-f2` @ `9072531`
+- Scope: replay-before-ACTIVE for transfer/demo-funding/pot movements; distinct source vs recipient closed codes
+
+Do **not** remove F1/F2/F5 from this register until that PR lands and evidence is recorded. Other findings (YR-01…, C1…) remain open.
