@@ -90,16 +90,16 @@ Financial product remediations stay on Yara feature branches — **not** from to
 
 ## 5. Integration PRs
 
-Draft PRs prepared against the correct development bases (toolkit-only; no merge). URLs recorded after `gh pr create` in this pass.
+Draft PRs opened against the correct development bases (toolkit-only; **not merged**).
 
-| App | Base branch | Head |
-|-----|-------------|------|
-| Yara | `feature/phase5-1-rev6-status-idle` | `cursor/shared-toolkit-integration-e9bd` |
-| Salon | `development/b5-3b-d1-owner-dashboard` | `cursor/shared-toolkit-integration-e9bd` |
-| Kiki | `maintenance/v27.1-recent-activity-4` | `cursor/shared-toolkit-integration-e9bd` |
-| Rota | `main` | `cursor/shared-toolkit-integration-e9bd` |
-| My Day | `main` | `cursor/shared-toolkit-integration-e9bd` |
-| Toolkit | `main` | `cursor/shared-toolkit-completion-e9bd` |
+| App | Base branch | Head | Draft PR |
+|-----|-------------|------|----------|
+| Yara | `feature/phase5-1-rev6-status-idle` | `cursor/shared-toolkit-integration-e9bd` | https://github.com/kerryarrindell-web/yaracard/pull/44 |
+| Salon | `development/b5-3b-d1-owner-dashboard` | `cursor/shared-toolkit-integration-e9bd` | https://github.com/kerryarrindell-web/Skys-beauty-salon-/pull/16 |
+| Kiki | `maintenance/v27.1-recent-activity-4` | `cursor/shared-toolkit-integration-e9bd` | https://github.com/kerryarrindell-web/kiki-baby-tracker/pull/3 |
+| Rota | `main` | `cursor/shared-toolkit-integration-e9bd` | https://github.com/kerryarrindell-web/kerrys-rota-pay/pull/19 |
+| My Day | `main` | `cursor/shared-toolkit-integration-e9bd` | https://github.com/kerryarrindell-web/-my-day-app/pull/6 |
+| Toolkit | `main` | `cursor/shared-toolkit-completion-e9bd` @ `86a40ae` | https://github.com/kerryarrindell-web/shared-engineering-toolkit/pull/2 |
 
 ## 6. Outstanding blockers (human approval)
 
