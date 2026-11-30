@@ -53,3 +53,19 @@ Evidence keys: [P](PORTFOLIO.md) inventory, [Pins](../../research/pins/VERSION-P
 ## Shared implementation boundaries
 
 Share typed interfaces, pure validators, design patterns, fixture generators, CI criteria and documentation through reviewed copies or pinned packages only when the reuse proves valuable. Keep provider/Cloudflare/Firebase/Supabase tokens, Access policy, D1/Postgres projects, PWA origin, backup records, uploads and indexes separate. Keep OCR local. Per-app quota and failure isolation precede shared adapter adoption. Fallback is app-owned deterministic calculations and clear unavailable states. No new dependencies or provider activation are recommended for the initial assessment.
+
+## Additional historical candidates
+
+Source: [Yara research register PR #21](https://github.com/kerryarrindell-web/yaracard/pull/21), [toolkit upstream audit](../UPSTREAM-AUDIT-2026-11-29.md) and [motion standards](../../motion/standards.md).
+
+| Application | Candidate | Integration / decision | Risk, effort / cost | Acceptance |
+| --- | --- | --- | --- | --- |
+| Yara | ExpenseTracker | Research only → REUSE concepts only | M / £0; licence and source semantics before any code reuse | Minor-unit and repayment fixtures, no product dependency |
+| Yara | Cents-and-Sense | Reference only → INVESTIGATE | S / £0; currency/category semantics and licence | Compare deterministic category models using fake GYD data |
+| Yara | openspent | Reference only → DEFER | M / £0; CSV formula handling, privacy and backup compatibility | Import fixtures and rollback before any integration |
+| Yara | Finmori | Reference only → DEFER | S / £0; avoid unsolicited redesign and verify licence | Demonstrate approved accessibility or semantic gap |
+| Yara | spendwise | Reference only → DEFER | M / £0; provider keys, mobile compatibility and maintenance | Useful synthetic E2E pattern without notification or AI runtime dependencies |
+| Yara | open-finance | Architectural reference → REJECT direct code reuse | £0; prior register flags Elastic License 2.0 for review | No copied code or dependency |
+| Toolkit / apps | Web motion CSS, standards, release gates and selective rule adapters | Already maintained centrally → REUSE | S / £0; avoid script/asset duplication, retain local project overlay | Reference pinned review artifacts and verify reduced motion |
+| Toolkit | Direct vendor SDKs, unpinned MCP and extra AgentShield web/LLM modes | Compared, not activated → REJECT as defaults | £0; avoid provider lock-in, broad permissions and unexpected egress | Existing read-only local/mock compliance remains reproducible |
+| Toolkit | Playwright shared smoke fixture | Pinned sandbox evidence → REUSE selectively | S / £0; avoid redundant runs for existing app suites | Run only for cross-project fixtures or apps with a coverage gap |
