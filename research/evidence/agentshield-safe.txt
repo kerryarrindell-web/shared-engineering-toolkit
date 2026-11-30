@@ -1,0 +1,40 @@
+
+  AgentShield Security Report
+  2026-11-29T22:33:33.650Z
+  Target: $TOOLKIT/research/fixtures/agentshield/safe
+
+  Grade: A (99/100)
+
+  Score Breakdown
+  Secrets        ████████████████████ 100
+  Permissions    ███████████████████░ 95
+  Hooks          ████████████████████ 100
+  MCP Servers    ████████████████████ 100
+  Agents         ████████████████████ 100
+
+  Recognized Defenses (3, listed for credit, never scored)
+  ✓ Permission deny list  settings.json
+  ✓ Permission ask list  settings.json
+  ✓ Sandbox enabled  settings.json
+
+  Harness Adapters
+  Matched: 1/9
+  Claude Code (strong)
+    Evidence: CLAUDE.md, settings.json
+
+  Summary
+  Files scanned: 2
+  Findings: 1 total — 0 critical, 0 high, 1 medium, 0 low, 0 info
+
+  Findings
+
+  ● MEDIUM (1)
+
+    ● No PreToolUse security hooks configured
+      settings.json
+      No PreToolUse hooks are defined. These hooks can catch dangerous operations before they run, providing an essential security layer.
+      Fix: Add PreToolUse hooks for security-sensitive operations
+
+  ─────────────────────────────────────────
+  AgentShield — Security auditor for AI agent configs
+

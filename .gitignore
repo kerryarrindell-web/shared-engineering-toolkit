@@ -1,0 +1,14 @@
+# Local research sandbox artifacts (never commit installs)
+/tmp/
+node_modules/
+.venv/
+venv/
+*.tgz
+playwright-report/
+test-results/
+.promptfoo/
+.semgrep/
+.cache/
+research/fixtures/playwright/node_modules
+*.log
+.DS_Store

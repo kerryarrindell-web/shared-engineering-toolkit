@@ -1,0 +1,6 @@
+---
+alwaysApply: true
+---
+# Sky's Beauty overlay (toolkit prepared; gated)
+Preserve owner approval gates, tenant/storage isolation and existing booking architecture.
+Specialists are advisory reviewers only. No production deploy, no paid APIs, no merge to protected branches without owner approval.

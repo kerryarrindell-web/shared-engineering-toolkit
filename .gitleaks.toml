@@ -1,0 +1,9 @@
+title = "shared-engineering-toolkit"
+[extend]
+useDefault = true
+[allowlist]
+description = "Synthetic research placeholders and runtime-assembled fixture generator"
+paths = [
+  '''research/scripts/generate-gitleaks-fixture\.sh''',
+  '''research/evidence/gitleaks-report\.json''',
+]

@@ -1,0 +1,138 @@
+name: Toolkit verify
+
+on:
+  pull_request:
+  push:
+    branches: [research/ecc-ai-toolkit-20261129, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolkit-verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+  PROMPTFOO_VERSION: '0.126.0'
+  GITLEAKS_VERSION: '8.30.1'
+  SEMGREP_VERSION: '1.187.0'
+
+jobs:
+  secrets-gitleaks:
+    name: Gitleaks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks (checksum verified)
+        run: |
+          set -euo pipefail
+          VER="${GITLEAKS_VERSION}"
+          ASSET="gitleaks_${VER}_linux_x64.tar.gz"
+          curl -fsSL -o "$ASSET" "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/${ASSET}"
+          curl -fsSL -o checksums.txt "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_checksums.txt"
+          echo "$(awk -v f="$ASSET" '$2==f{print $1}' checksums.txt)  $ASSET" | sha256sum -c -
+          tar -xzf "$ASSET" gitleaks
+          sudo mv gitleaks /usr/local/bin/
+          gitleaks version
+      - name: Scan repository
+        run: gitleaks detect --source . --config .gitleaks.toml --verbose
+
+  semgrep-local:
+    name: Semgrep local rules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned semgrep
+        run: pip install --no-cache-dir "semgrep==${SEMGREP_VERSION}"
+      - name: Positive findings expected on vuln fixture
+        run: |
+          set -euo pipefail
+          semgrep --config research/fixtures/semgrep/rules.yaml research/fixtures/semgrep --json -o /tmp/semgrep.json
+          python - <<'PY'
+          import json,sys
+          d=json.load(open('/tmp/semgrep.json'))
+          n=len(d.get('results',[]))
+          print('findings', n)
+          sys.exit(0 if n>=2 else 1)
+          PY
+      - name: Safe fixture must be clean
+        run: |
+          semgrep --config research/fixtures/semgrep/rules.yaml research/fixtures/semgrep/safe.js --error
+
+  promptfoo-offline:
+    name: Promptfoo offline AI evals
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install pinned promptfoo
+        run: npm install --no-save --ignore-scripts "promptfoo@${PROMPTFOO_VERSION}"
+      - name: Positive offline suite must pass
+        working-directory: research/fixtures/promptfoo
+        run: npx --no-install promptfoo eval -c promptfooconfig.yaml --no-cache
+      - name: Negative control must fail
+        working-directory: research/fixtures/promptfoo-negative
+        run: |
+          set +e
+          npx --no-install promptfoo eval -c promptfooconfig.yaml --no-cache
+          code=$?
+          set -e
+          test "$code" -ne 0
+
+  agentshield-fixtures:
+    name: AgentShield synthetic configs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install ecc-agentshield only
+        run: npm install --no-save --ignore-scripts ecc-agentshield@1.6.0
+      - name: Safe fixture grade gate
+        run: |
+          set +e
+          npx --no-install agentshield scan --path research/fixtures/agentshield/safe --format json > /tmp/safe.json
+          set -e
+          python - <<'PY'
+          import json,sys
+          d=json.load(open('/tmp/safe.json'))
+          grade=d['score']['grade']
+          crit=d['summary']['critical']
+          high=d['summary']['high']
+          print(grade, d['score']['numericScore'], d['summary'])
+          # Accept residual medium PreToolUse finding; forbid critical/high on safe fixture
+          sys.exit(0 if crit==0 and high==0 and grade in ('A','B') else 1)
+          PY
+      - name: Unsafe fixture must remain worse
+        run: |
+          set +e
+          npx --no-install agentshield scan --path research/fixtures/agentshield/unsafe --format json > /tmp/unsafe.json
+          set -e
+          python - <<'PY'
+          import json,sys
+          s=json.load(open('/tmp/safe.json'))
+          u=json.load(open('/tmp/unsafe.json'))
+          print('safe', s['score']['numericScore'], 'unsafe', u['score']['numericScore'])
+          sys.exit(0 if u['score']['numericScore'] < s['score']['numericScore'] and u['summary']['critical']>=1 else 1)
+          PY

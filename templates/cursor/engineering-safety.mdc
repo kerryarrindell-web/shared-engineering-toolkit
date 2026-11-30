@@ -1,0 +1,13 @@
+---
+description: Shared engineering safety and verification rules
+alwaysApply: false
+---
+# Engineering safety
+- Inspect current branch, roadmap, manifests and existing tests before editing.
+- Preserve baseline tests and existing security boundaries. Work on isolated branches.
+- Never expose credentials, production records or personal data to external tools.
+- Do not install packages or execute third-party hooks without reviewing pinned source, license and permissions.
+- Prefer deterministic financial and payroll calculations; AI output is advisory only.
+- Test negative paths, authorization, replay and concurrency where applicable.
+- Report actual test commands, results, limitations and changed files. Never invent evidence.
+- Do not deploy or merge without applicable release approval. Yara beta follows roadmap completion and adversarial testing.

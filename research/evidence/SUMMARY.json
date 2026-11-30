@@ -1,0 +1,101 @@
+{
+  "generated_at_utc": "2026-11-29T22:22:15Z",
+  "agentshield": {
+    "package": "ecc-agentshield@1.6.0",
+    "safe": {
+      "grade": "A",
+      "numeric": 99,
+      "summary": {
+        "totalFindings": 1,
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
+        "info": 0,
+        "filesScanned": 2,
+        "autoFixable": 0,
+        "defenses": 3
+      }
+    },
+    "unsafe": {
+      "grade": "C",
+      "numeric": 62,
+      "summary": {
+        "totalFindings": 22,
+        "critical": 4,
+        "high": 8,
+        "medium": 8,
+        "low": 1,
+        "info": 1,
+        "filesScanned": 3,
+        "autoFixable": 2,
+        "defenses": 0
+      }
+    },
+    "delta_numeric": 37,
+    "historical_note": "Earlier unsafe D/57 included secret-shaped OpenAI key literal later redacted for GitHub push protection; current unsafe C/62 uses non-secret-shaped API_KEY placeholder. Safe fixture hardened from C/72 (2 critical/4 high) to current grade."
+  },
+  "promptfoo": {
+    "package": "promptfoo@0.126.0",
+    "passed": 7,
+    "failed": 0,
+    "errors": 0,
+    "cost_usd": 0,
+    "note": "Expanded offline suite; mock provider only \u2014 not real-model security proof. Negative control exits nonzero."
+  },
+  "gitleaks": {
+    "version": "8.30.1",
+    "findings": 3,
+    "rules": [
+      "private-key",
+      "slack-bot-token",
+      "stripe-access-token"
+    ],
+    "note": "Committed fixtures redacted for GitHub push protection; 3 findings reproduced locally via generate-gitleaks-fixture.sh"
+  },
+  "semgrep": {
+    "version": "1.187.0",
+    "findings": 2,
+    "rules": [
+      "synth-child-process-exec",
+      "synth-sql-string-concat"
+    ]
+  },
+  "playwright": {
+    "version": "1.65.1",
+    "result": "1 passed"
+  },
+  "ollama": {
+    "assessment": "CPU-only 15.6GB RAM, no GPU; model download skipped"
+  },
+  "ai_sdk": {
+    "package": "ai@7.0.184",
+    "openai_compatible": "@ai-sdk/openai-compatible present"
+  },
+  "yara_pilot": {
+    "repo": "kerryarrindell-web/yaracard",
+    "branch": "cursor/shared-toolkit-pilot-3c61",
+    "commit": "1e13b985b45f29e0ba4d4d02ed54ac9230602a2a"
+  },
+  "delegation_task_agent": "bc-d17afc53-72ac-5dd5-8a9c-9e0490b503a4",
+  "updated_at_utc": "2026-11-29T22:56:42Z",
+  "delegation": {
+    "cloud_routing_fallback": "PASS",
+    "builtin_explore": "OBSERVED",
+    "custom_specialists": "UNVERIFIED",
+    "evidence": "research/evidence/DELEGATION-STATUS-2026-11-29.md"
+  },
+  "ci": {
+    "workflow": "Toolkit verify",
+    "head": "7b70e1e3b8c3a90a7cd5503e1822e73a0917b149",
+    "push_run": 46318664492,
+    "pr_run": 46318669407,
+    "conclusion": "success"
+  },
+  "my_day_canonical": {
+    "repo": "kerryarrindell-web/-my-day-app",
+    "release": "bloom-christmas-xmas-016",
+    "pages": "https://kerryarrindell-web.github.io/-my-day-app/"
+  },
+  "outstanding_yara_replay": "research/outstanding/YARA-REPLAY-BOUNDARY-OUTSTANDING.md"
+}

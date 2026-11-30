@@ -1,0 +1,38 @@
+[
+  {
+    "name": "ecc-agentshield",
+    "version": "1.6.0",
+    "license": "MIT",
+    "integrity": "sha512-lpeHG96DtEn7ofq7Iiyvq29piQOwParaiZOdDB206i4ZeCL4yjwT6xN5BSGI4yhCEAN0eO0f9F9hxHLBuRqf/g==",
+    "integrity_match": true,
+    "tarball": "https://registry.npmjs.org/ecc-agentshield/-/ecc-agentshield-1.6.0.tgz",
+    "repository": "git+https://github.com/affaan-m/agentshield.git"
+  },
+  {
+    "name": "promptfoo",
+    "version": "0.126.0",
+    "license": "MIT",
+    "integrity": "sha512-GllbvPz5KCur5KhOSXrgKCJ+6ofXNpeLowRxuyRaKRZL/gAB5pdxukwj4t8V9+rS3nclq9Qx1LbT3YEm8sxEXg==",
+    "integrity_match": true,
+    "tarball": "https://registry.npmjs.org/promptfoo/-/promptfoo-0.126.0.tgz",
+    "repository": "git+https://github.com/promptfoo/promptfoo.git"
+  },
+  {
+    "name": "@playwright/test",
+    "version": "1.65.1",
+    "license": "Apache-2.0",
+    "integrity": "sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==",
+    "integrity_match": true,
+    "tarball": "https://registry.npmjs.org/@playwright/test/-/test-1.65.1.tgz",
+    "repository": "git+https://github.com/microsoft/playwright.git"
+  },
+  {
+    "name": "ai",
+    "version": "7.0.184",
+    "license": "Apache-2.0",
+    "integrity": "sha512-IiRPrPtvbc6xhkDCsj3xsTXrCvQWYZdHs+KXKQmvAMcQ/x62qFVD2lQE9EkZkUPxhWTzf1n70B2SUPS9qHR6lA==",
+    "integrity_match": true,
+    "tarball": "https://registry.npmjs.org/ai/-/ai-7.0.184.tgz",
+    "repository": "https://github.com/vercel/ai"
+  }
+]
