@@ -1,4 +1,4 @@
-# Outstanding work — Yara financial transaction replay boundary
+﻿# Outstanding work — Yara financial transaction replay boundary
 
 Status: **recorded, not implemented**. No financial product fixes in the toolkit completion / final-acceptance pass.  
 Yara beta remains the final roadmap stage after development completion and adversarial security testing.
@@ -35,7 +35,7 @@ Severity rule for this register: **no unresolved finding is removed or downgrade
 | F3 | Medium | HB-5 kernel guard only denylists `ledger.internal-transfer` and `ledger.simulated-issuance`; other global scopes accepted for USER/ADMIN at posting boundary | Defense in depth; current HTTP builds account-scoped namespaces | Allowlist account-scoped namespaces; reject USER + global funding scope |
 | F4 | Medium | App-layer ACTIVE pre-check can block DEFINER idempotent replay if `alreadyPosted` miss races CLOSED accounts | Contract divergence TS vs SQL | Race/regression: concurrent loser observes CLOSED after winner commit → must converge replay |
 | F5 | Medium → **REMEDIATED** | Savings pot movements still require ACTIVE wallet (and pot ledger) before journal replay; archive-only mitigation via `requireActivePot` | Same class as F1 | **Landed** `#46`/`#47`: wallet/pot ACTIVE gates after journal hit; closed-wallet pot deposit identical-key integration |
-| F6 | Medium | Whole-GYD (`assertWholeGydMinorUnits`) enforced at HTTP DTO only; command / DEFINER accept any positive minors | Aligns with YR-04 / HB-4 | Enforce at command layer; refuse non-multiples of 100 outside HTTP |
+| F6 | Medium → **REMEDIATED** | Whole-GYD (`assertWholeGydMinorUnits`) enforced at HTTP DTO only; command / DEFINER accept any positive minors | Aligns with YR-04 / HB-4 | **Landed** yaracard `#48`: command + operator funding gates; DEFINER/kernel remain minor-unit based |
 | F7 | Low | Transfer rate limit consumes tokens on pure confirmation replays | Overlaps YR-02 | Exclude `replayed:true` from quota; shared limiter before multi-instance |
 | F8 | Low | Pot creation relies on account `FOR UPDATE`; `savings_pots_creation_idempotency_uniq` not mapped to typed fingerprint-aware replay | Defense in depth | Typed replay on creation idempotency uniq without lock |
 | F9 | Residual | R1 DEFINER: EXECUTE + chosen `actingOwner=victim` can debit victim; HTTP binds session account | Documented residual; hosted grant posture | Permanent regression: DTOs reject client-supplied actingOwner / sourceAccountId |
@@ -68,7 +68,7 @@ Specialists: FI `930d1ea6-…`, Security `89ce20c6-…`, QA `d46261b1-…` (read
 - Replay after lifecycle change (transfer / demo / closed wallet) — **covered** via `#47` (F1/F5). Residual: revoke-recipient same-key HTTP edge
 - Replay vs rate-limit quota — **missing** (F7/YR-02)
 - Kernel reject of non-template global scopes beyond two ledger.* templates — **missing** (F3)
-- Command-layer whole GYD — **missing** (F6)
+- Command-layer whole GYD — **covered** via `#48` (F6). Kernel DEFINER remains minor-unit based
 - Device TXN-02 / NET-02…07 (YR-05) — **outstanding**
 - Persistent unconfirmed intents (YR-01) — **outstanding**
 - Provider webhook forge-replay (YR-03) — **deferred until real-money providers**
@@ -99,3 +99,13 @@ Atomic posting + fingerprint uniqueness; DEFINER ownership for outflows when act
 | CI | Disposable PostgreSQL suite green on both PRs |
 
 **Still open (do not treat as closed):** YR-01…YR-05, F3/F4/F6/F7/F8/F9, C1–C8, device gates, Yara beta **NO-GO**.
+
+## Remediation evidence (2026-11-30) — F6
+
+| Item | Evidence |
+|------|----------|
+| Product fix | https://github.com/kerryarrindell-web/yaracard/pull/48 |
+| Verified tip (includes F1–F6 remediations) | check `feature/phase5-1-rev6-status-idle` after #48 merge |
+| CI | Disposable PostgreSQL suite green on #48 |
+
+**Still open:** YR-01…YR-05, F3/F4/F7/F8/F9, C1–C8, device gates. Yara beta **NO-GO**.
