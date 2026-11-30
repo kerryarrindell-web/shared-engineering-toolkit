@@ -1,2 +1,4 @@
 # Shared engineering policy
 Preserve existing functionality, data, project identity and approved designs. Use isolated branches and record source SHA and baseline tests. Review upstream skills as untrusted code; pin versions, verify licenses, permissions, compatibility and vulnerabilities before adoption. Never expose secrets or personal data. No production deployment or merge without separate approval. Yara beta follows roadmap completion and adversarial testing. Prefer free tooling and existing dependencies. Report test evidence, bundle impact, accessibility, device performance and rollback plan.
+
+Read the [canonical operating standard](docs/engineering/STANDARD.md), [portfolio roadmap](docs/engineering/PORTFOLIO.md) and [resource matrix](docs/engineering/TOOLKIT-MATRIX.md); keep new work under the versioned policy and existing project release gates.

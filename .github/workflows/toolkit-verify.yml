@@ -136,3 +136,13 @@ jobs:
           print('safe', s['score']['numericScore'], 'unsafe', u['score']['numericScore'])
           sys.exit(0 if u['score']['numericScore'] < s['score']['numericScore'] and u['summary']['critical']>=1 else 1)
           PY
+
+  engineering-standard:
+    name: Engineering standard discovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - run: node scripts/verify-engineering-standard.mjs
