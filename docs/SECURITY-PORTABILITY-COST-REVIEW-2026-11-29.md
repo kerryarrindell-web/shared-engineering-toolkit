@@ -4,7 +4,7 @@
 
 | Risk | Status | Mitigation / next |
 |------|--------|-------------------|
-| Custom specialist independence unverified on Desktop | Open | Desktop acceptance |
+| Custom specialist independence on Desktop | **PASS** (2026-11-29 Desktop; evidence `DESKTOP-ACCEPTANCE-RESULTS.md`) | Retain Cloud fallback; sync router wording via optional PRs |
 | Yara HB-2 memory-only unconfirmed intents | Outstanding (YR-01) | App backlog; not toolkit |
 | AgentShield residual: no PreToolUse hooks | Accepted | Hooks remain forbidden |
 | `ecc-agentshield` transitive vulns | Isolated CLI only | Never embed in app package.json |
