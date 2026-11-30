@@ -14,7 +14,7 @@ Yara beta remains the final roadmap stage after development completion and adver
 
 Corrected toolkit integration (config only): `cursor/shared-toolkit-integration-e9bd` @ `644ecc8` from `0d64042`. Historical pilot `cursor/shared-toolkit-pilot-3c61` preserved.
 
-Severity rule for this register: **no unresolved finding is removed or downgraded without new contradictory evidence.** Pass C did not re-falsify F1/F2; they remain High.
+Severity rule for this register: **no unresolved finding is removed or downgraded without new contradictory evidence.** Pass C did not re-falsify F1/F2 at acceptance time; product remediations `#46`/`#47` (2026-11-30) provide contradictory evidence for F1/F2/F5 only — marked REMEDIATED below, rows retained.
 
 ## Pass A findings (pilot / main surface) — retain
 
@@ -30,11 +30,11 @@ Severity rule for this register: **no unresolved finding is removed or downgrade
 
 | ID | Severity | Finding | Relation to Pass A / roadmap | Suggested owner path (later) |
 |----|----------|---------|------------------------------|------------------------------|
-| F1 | High | Transfer / demo-funding evaluate eligibility + ACTIVE **before** idempotent journal lookup; lifecycle change after success can fail same Idempotency-Key even though journal exists | Distinct from YR-01 (server confirmation vs client memory); same failure class as “client believes money did not move” | Mirror `requireActivePot` pattern: allow replay when journal hit; add revoke-recipient / closed-wallet identical-key tests |
-| F2 | High | `LEDGER_ACCOUNT_CLOSED` for source **or** destination collapsed to `RECIPIENT_UNAVAILABLE` in HTTP adapter | API honesty / security; compounds F1 | Split sender vs recipient closed mapping; test sender-closed identical-key path |
+| F1 | High → **REMEDIATED** | Transfer / demo-funding evaluate eligibility + ACTIVE **before** idempotent journal lookup; lifecycle change after success can fail same Idempotency-Key even though journal exists | Distinct from YR-01 (server confirmation vs client memory); same failure class as “client believes money did not move” | **Landed** yaracard `#46` → tip `2f300d8`; coverage `#47` → tip `421469d` (closed-wallet identical-key integration). Residual: recipient-resolution failure + same-key HTTP replay edge |
+| F2 | High → **REMEDIATED** | `LEDGER_ACCOUNT_CLOSED` for source **or** destination collapsed to `RECIPIENT_UNAVAILABLE` in HTTP adapter | API honesty / security; compounds F1 | **Landed** `#46`/`#47`: `SOURCE_WALLET_CLOSED` vs `RECIPIENT_WALLET_CLOSED` + unit/integration |
 | F3 | Medium | HB-5 kernel guard only denylists `ledger.internal-transfer` and `ledger.simulated-issuance`; other global scopes accepted for USER/ADMIN at posting boundary | Defense in depth; current HTTP builds account-scoped namespaces | Allowlist account-scoped namespaces; reject USER + global funding scope |
 | F4 | Medium | App-layer ACTIVE pre-check can block DEFINER idempotent replay if `alreadyPosted` miss races CLOSED accounts | Contract divergence TS vs SQL | Race/regression: concurrent loser observes CLOSED after winner commit → must converge replay |
-| F5 | Medium | Savings pot movements still require ACTIVE wallet (and pot ledger) before journal replay; archive-only mitigation via `requireActivePot` | Same class as F1 | CLOSED-wallet pot deposit/withdraw identical-key replay tests + ordering fix |
+| F5 | Medium → **REMEDIATED** | Savings pot movements still require ACTIVE wallet (and pot ledger) before journal replay; archive-only mitigation via `requireActivePot` | Same class as F1 | **Landed** `#46`/`#47`: wallet/pot ACTIVE gates after journal hit; closed-wallet pot deposit identical-key integration |
 | F6 | Medium | Whole-GYD (`assertWholeGydMinorUnits`) enforced at HTTP DTO only; command / DEFINER accept any positive minors | Aligns with YR-04 / HB-4 | Enforce at command layer; refuse non-multiples of 100 outside HTTP |
 | F7 | Low | Transfer rate limit consumes tokens on pure confirmation replays | Overlaps YR-02 | Exclude `replayed:true` from quota; shared limiter before multi-instance |
 | F8 | Low | Pot creation relies on account `FOR UPDATE`; `savings_pots_creation_idempotency_uniq` not mapped to typed fingerprint-aware replay | Defense in depth | Typed replay on creation idempotency uniq without lock |
@@ -65,7 +65,7 @@ Specialists: FI `930d1ea6-…`, Security `89ce20c6-…`, QA `d46261b1-…` (read
 
 ## Coverage gaps (union — do not implement in toolkit pass)
 
-- Replay after lifecycle change (transfer / demo / closed wallet / revoked recipient) — **missing** (F1/F5)
+- Replay after lifecycle change (transfer / demo / closed wallet) — **covered** via `#47` (F1/F5). Residual: revoke-recipient same-key HTTP edge
 - Replay vs rate-limit quota — **missing** (F7/YR-02)
 - Kernel reject of non-template global scopes beyond two ledger.* templates — **missing** (F3)
 - Command-layer whole GYD — **missing** (F6)
@@ -88,12 +88,14 @@ Atomic posting + fingerprint uniqueness; DEFINER ownership for outflows when act
 - No production deploy; no paid services; no secret exposure.
 - Outstanding draft product PRs on development remain separate workstreams.
 
-## Remediation in progress (2026-11-30)
+## Remediation evidence (2026-11-30) — F1 / F2 / F5
 
-Yara product PR addressing **F1 / F2 / F5** (not closed until merged + verified):
+| Item | Evidence |
+|------|----------|
+| Product fix | https://github.com/kerryarrindell-web/yaracard/pull/46 → merge `2f300d8` on `feature/phase5-1-rev6-status-idle` |
+| Integration coverage | https://github.com/kerryarrindell-web/yaracard/pull/47 → merge `421469d` |
+| Verified tip | `421469d` (includes `#46` + `#47`) |
+| Specialist review | In-parent FI/Security/QA on `#46` (custom Task enum unavailable that turn; Desktop PASS fallback) |
+| CI | Disposable PostgreSQL suite green on both PRs |
 
-- https://github.com/kerryarrindell-web/yaracard/pull/46
-- Branch `fix/replay-confirmation-lifecycle-f1-f2` @ `9072531`
-- Scope: replay-before-ACTIVE for transfer/demo-funding/pot movements; distinct source vs recipient closed codes
-
-Do **not** remove F1/F2/F5 from this register until that PR lands and evidence is recorded. Other findings (YR-01…, C1…) remain open.
+**Still open (do not treat as closed):** YR-01…YR-05, F3/F4/F6/F7/F8/F9, C1–C8, device gates, Yara beta **NO-GO**.
