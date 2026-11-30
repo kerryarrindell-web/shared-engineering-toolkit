@@ -7,7 +7,7 @@ function setup(provider = 'mock', result = {text: 'ok', outputTokens: 2}) {
   const events = [];
   const infer = createInferenceRouter({
     app: 'salon',
-    routes: {copy: {provider, model: 'fixture', maxInputBytes: 20, maxOutputTokens: 4}},
+    routes: {copy: {provider, model: 'fixture', maxInputBytes: 20, maxOutputTokens: 4, maxOutputBytes: 12}},
     send: async (...args) => {calls.push(args); return result;},
     audit: event => events.push(event)
   });
@@ -42,4 +42,10 @@ test('rejects provider output over budget and does not fail over', async () => {
   await assert.rejects(infer({app: 'salon'}, 'copy', {classification: 'synthetic', text: 'sample'}), /Inference failed/);
   assert.equal(calls.length, 1);
   assert.equal(events[0].outcome, 'failed');
+});
+
+test('rejects oversized text even when the adapter underreports tokens', async () => {
+  const {infer, events} = setup('mock', {text: '£'.repeat(7), outputTokens: 1});
+  await assert.rejects(infer({app: 'salon'}, 'copy', {classification: 'synthetic', text: 'sample'}), /Inference failed/);
+  assert.deepEqual(events, [{app: 'salon', feature: 'copy', provider: 'mock', outcome: 'failed'}]);
 });
