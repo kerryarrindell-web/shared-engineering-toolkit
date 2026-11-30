@@ -47,7 +47,7 @@ Specialists: FI `930d1ea6-…`, Security `89ce20c6-…`, QA `d46261b1-…` (read
 | ID | Severity | Finding | Relation to prior | Suggested owner path (later) |
 |----|----------|---------|-------------------|------------------------------|
 | C1 | High | Hosted customer least-privilege cutover STOPPED: migration `014` does not REVOKE direct INSERT / apply hosted grants; EXECUTE granted to migrate-time `CURRENT_USER` only | Extends F9 / R1–R2 hosted STOPPED | Complete G2H-style hosted REVOKE INSERT + GRANT EXECUTE; negative SQLSTATE suite |
-| C2 | High | SYSTEM with null `acting_owner` skips DEFINER outflow ownership loop | Related to F9 caller-trust; distinct SYSTEM path | Require acting owner when any entry touches `YARA_ACCOUNT` outflows, or forbid SYSTEM foreign outflows |
+| C2 | High → **REMEDIATED** | SYSTEM with null `acting_owner` skips DEFINER outflow ownership loop | Related to F9 caller-trust; distinct SYSTEM path | **Landed** yaracard `#49` / migration ``015``: YARA_ACCOUNT outflows always require acting owner; issuance still omits |
 | C3 | High | No RLS on `journals`/`postings`; customer SELECT assumed; idempotency lookup global by `(scope,key)` | New confidentiality / tenant defense-in-depth (not a proven HTTP double-spend) | RLS or remove broad SELECT; never accept client-supplied scope |
 | C4 | Medium | Outbox duplicate defense is app-only (`!replayed`); no DB unique on journal outbox events | Side-effect replay risk if FINANCIAL_EFFECT handlers ship before R5 acceptance | Unique constraint or equivalent; keep recovery OFF until per-handler acceptance |
 | C5 | Medium | Concurrent reversal API may return `JOURNAL_ALREADY_REVERSED` instead of idempotent `replayed:true` | Money-safe (at most one reversal); ops/contract gap | Concurrent identical reversal test + preferred replay contract |
@@ -109,3 +109,13 @@ Atomic posting + fingerprint uniqueness; DEFINER ownership for outflows when act
 | CI | Disposable PostgreSQL suite green on #48 |
 
 **Still open:** YR-01…YR-05, F3/F4/F7/F8/F9, C1–C8, device gates. Yara beta **NO-GO**.
+
+## Remediation evidence (2026-11-30) — C2
+
+| Item | Evidence |
+|------|----------|
+| Product fix | https://github.com/kerryarrindell-web/yaracard/pull/49 |
+| Migration | `015_system_acting_owner_outflow_required.sql` |
+| Verified tip | post-#49 on `feature/phase5-1-rev6-status-idle` |
+
+**Still open High:** YR-01, C1, C3 (+ device YR-05 coverage). Yara beta **NO-GO**.
