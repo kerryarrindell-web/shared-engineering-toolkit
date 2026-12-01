@@ -60,7 +60,7 @@ Severity rule for this register: **no unresolved finding is removed or downgrade
 | C3 | High → **REMEDIATED (disposable)** | No RLS on `journals`/`postings`; customer SELECT assumed; idempotency lookup global by `(scope,key)` | New confidentiality / tenant defense-in-depth (not a proven HTTP double-spend) | **Landed** mig `016` RLS (no FORCE) + `yara.account_id` context on wallet/pot commands |
 | C4 | Medium → **REMEDIATED** | Outbox duplicate defense is app-only (`!replayed`); no DB unique on journal outbox events | Side-effect replay risk if FINANCIAL_EFFECT handlers ship before R5 acceptance | **Landed** `outbox_events_ledger_journal_posted_uniq`; keep recovery OFF until per-handler acceptance |
 | C5 | Medium → **REMEDIATED** | Concurrent reversal API may return `JOURNAL_ALREADY_REVERSED` instead of idempotent `replayed:true` | Money-safe (at most one reversal); ops/contract gap | **Landed** yaracard `#57`: `FOR NO KEY UPDATE` + same-reason `replayed:true`; disposable concurrent identical/different-reason tests |
-| C6 | Medium → **REMEDIATED** | Replay path does not re-validate acting owner / AuthZ (fingerprint match only) | Depends on account-scoped product keys (HB-5); compounds F3 if scopes weaken | **Landed** `#57`: `assertActingOwnerOnReplay` / reversal ownership re-check on privileged replay |
+| C6 | Medium → **REMEDIATED** | Replay path does not re-validate acting owner / AuthZ (fingerprint match only) | Depends on account-scoped product keys (HB-5); compounds F3 if scopes weaken | **Landed** `#57` + `#59`: AuthZ on early/catch paths and DEFINER soft-replay (`replayed:true`); posting forged-owner unit + integration |
 | C7 | Coverage → **REMEDIATED** | Kernel concurrent DEFINER `replayed` API contract not asserted in `ledgerConcurrency` (product HTTP asserts it; residual flake class closed in code via PR #40) | Complements F4 / R1 residual doc | **Landed** `#57`: N parallel posts → exactly one `replayed:false` (transfer + issuance) |
 | C8 | Coverage → **REMEDIATED (contracts; recovery still OFF)** | Missing: client timeout-after-commit → same-key HTTP retry against live posting; abort-after-DEFINER-before-outbox then safe retry; recovery+FINANCIAL_EFFECT double-apply E2E before recovery ON | Extends Pass B coverage gaps | **Landed** `#57` disposable retry contracts; recovery + FINANCIAL_EFFECT remain gated OFF (no E2E ON path authorised) |
 
@@ -152,5 +152,16 @@ Atomic posting + fingerprint uniqueness; DEFINER ownership for outflows when act
 | Tests | `ledgerReversal.test.ts` C5/C6; `ledgerConcurrency.test.ts` C7; `c8PostingRetryContracts.test.ts`; `walletTransferHttpDto.test.ts`; `hardeningHB.test.ts` |
 | CI | Run `46647124019` on `de9d0a5` — all 6 jobs success (incl. disposable PostgreSQL) |
 | Notes | YR-02 multi-instance limiter still open; hosted C1/R2 STOPPED; recovery/FINANCIAL_EFFECT OFF; migrations `015`/`016` preserved |
+
+## Remediation evidence (2026-12-01) — C6 DEFINER soft-replay AuthZ
+
+| Item | Evidence |
+|------|----------|
+| Product PR | yaracard `#59` → merge `3a78f26` on `feature/phase5-1-rev6-status-idle` |
+| Trigger | Security FAIL-ADVISORY S-C6-1 on tip `8a62527`: DEFINER `replayed:true` skipped `assertActingOwnerOnReplay` |
+| Change | `postJournalWithinTransaction` asserts acting-owner AuthZ when DEFINER soft-replays |
+| Tests | `c6DefinerSoftReplayAuthZ.test.ts`; `ledgerPosting` C6 forged transfer replay |
+| CI | Run `46657654362` on `dc12254` — all 6 jobs success |
+| Residual advisory | Reversal replay omit-owner asymmetry (non-HTTP; low) |
 
 **Still open for beta:** YR-05 physical device Pass; hosted C1/R2 cutover STOPPED; YR-02 multi-instance shared limiter; YR-03 real-money webhooks. Yara beta **NO-GO**.
