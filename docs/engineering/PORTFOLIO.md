@@ -60,3 +60,5 @@ Review toolkit [PR #10](https://github.com/kerryarrindell-web/shared-engineering
 - [-my-day-app documentation draft](https://github.com/kerryarrindell-web/-my-day-app/pull/8)
 
 Initial [toolkit verification](https://github.com/kerryarrindell-web/shared-engineering-toolkit/actions/runs/46467648751) passed discovery, offline evaluation, AgentShield, Gitleaks and Semgrep. Platform discovery reference: [Cursor rules](https://cursor.com/docs/context/rules), [Codex instructions](https://developers.openai.com/codex/guides/agents-md), and [GitHub reusable workflows](https://docs.github.com/en/actions/sharing-automations/reusing-workflows). File discoverability is verified statically; native runtime parity is only documented for the recorded Desktop run.
+
+[React Server Components portfolio assessment, 3 December 2026](../../research/evidence/REACT-RSC-PORTFOLIO-CHECK-2026-12-03.md) records the isolated Salon hotfix, current production evidence and four peer-repository checks.
