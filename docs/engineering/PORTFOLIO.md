@@ -60,3 +60,9 @@ Review toolkit [PR #10](https://github.com/kerryarrindell-web/shared-engineering
 - [-my-day-app documentation draft](https://github.com/kerryarrindell-web/-my-day-app/pull/8)
 
 Initial [toolkit verification](https://github.com/kerryarrindell-web/shared-engineering-toolkit/actions/runs/46467648751) passed discovery, offline evaluation, AgentShield, Gitleaks and Semgrep. Platform discovery reference: [Cursor rules](https://cursor.com/docs/context/rules), [Codex instructions](https://developers.openai.com/codex/guides/agents-md), and [GitHub reusable workflows](https://docs.github.com/en/actions/sharing-automations/reusing-workflows). File discoverability is verified statically; native runtime parity is only documented for the recorded Desktop run.
+
+### Sky's Beauty — CVE-2026-126187 security hotfix (3 Dec 2026)
+- Isolated hotfix PR #21 (`hotfix/nov8-react-rsc`): candidate app tree `4b25045` (React/RSC 19.2.9 on the November production baseline); tooling at `b9ea44a`.
+- Privacy-safe incident aggregates: no indicator of compromise (zero outbound subrequests from serving Workers, no unexpected D1 writes or reads); not excludable; secret rotation after patch recommended.
+- Edge-only containment option; live-mirrored release workflow with auto-restore. Independent security + release review (toolkit `security.md`, `release.md`): 4 blockers, all fixed pre-run.
+- Hosted staging rehearsal passed (upload → promote → contain → uncontain → roll back; staging restored). Production unchanged pending explicit owner approval.
