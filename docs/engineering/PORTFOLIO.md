@@ -68,3 +68,25 @@ Initial [toolkit verification](https://github.com/kerryarrindell-web/shared-engi
 - Hosted staging rehearsal passed (upload → promote → contain → uncontain → roll back; staging restored). Production unchanged pending explicit owner approval.
 - **Released to production 3 Dec 2026** (owner-approved): API `2a6fa15d`, Static `84ed90b5` (React 19.2.9, patched decoder `b295fc38…`), edge unchanged `b40ab47a`; promoted behind temporary edge containment. First attempt stopped safely on a propagation-timed check (lesson: retry public checks after Cloudflare version deploys; containment-first ordering held). Post-release: migrations (27), customer rows and booking/availability fingerprints unchanged; owner Server Function sign-in verified. Credential rotation procedure handed to owner.
 - **Toolkit lessons:** Cloudflare `content/v2` returns the newest upload regardless of `?version=` — never verify rollback targets by content; tag versions on upload and judge by annotations. Release vulnerable-runtime fixes behind containment so failure/cancel paths can't re-expose.
+- **Post-release closure (3 Dec 2026):**
+  - **Production re-verified, unchanged:** security probe 47119694003, and functional fingerprints identical to the post-release baseline (47119699094).
+  - **Supabase audit:** no indicator of compromise. Staging and production share one Supabase project, so the staging-held service-role key is the top rotation priority.
+  - **Owner-required items:**
+    - Rotate credentials; no automated access can do it.
+    - Identify two accounts that are not on the allow-list (created 8 Nov).
+  - **Guards against reintroducing the vulnerable runtime (PR #19):**
+    - The rollback guard refuses vulnerable targets, using provenance anchored to the build-assert floor `4ffc578` and the hotfix base `4b25045`.
+    - Provenance recognises hotfix stamps.
+    - **Open risk:** the default branch still pins React 19.2.6. Restrict deployments to the production environment's branch and merge PR #19 when approved.
+  - **Staging readiness restored:** PR #19 `b7fa2a9` deployed (run 47132399881), so the newest upload equals serving again.
+- **Gallery upload fix (PR #19, owner report: "camera only"):**
+  - Three pickers: Take photo, Photo library (multiple) and Files (multiple), with a preview queue.
+  - The 5 MB limit on originals, applied before compression, is raised to 25 MB.
+  - **Safari WebP bug fixed:** iPhone/PWA `toBlob('image/webp')` silently returns PNG, which the server's type check rejects; uploads now fall back to JPEG.
+  - Specialist QA, UI/UX and security reviews: findings fixed.
+  - Physical-device checklist covers iPhone Safari, the installed PWA and Samsung Chrome.
+- **Toolkit lessons:**
+  1. Gitleaks `git` scans `--all` refs under `fetch-depth: 0`, so findings can come from other branches. Make the report surface rule, file and line without author emails.
+  2. `--redact` masks the matched value, which can be a UUID rather than the identifier it looks like.
+  3. Never assume canvas WebP encoding on Safari.
+  4. A `capture` file input removes the photo-library choice on iOS and Android.
