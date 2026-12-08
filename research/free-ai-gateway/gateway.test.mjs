@@ -18,3 +18,6 @@ test('output cap',async()=>assert.rejects(make({routes:[route('groq-mock','overs
 test('provider error never falls back',async()=>{const g=make({routes:[route('groq-mock','error'),route('openrouter-mock')]});await assert.rejects(g.run('sum'),/PROVIDER_ERROR/);assert.equal(g.status().used,1);});
 test('invalid limits',()=>assert.throws(()=>make({maxRequests:Infinity}),/INVALID_LIMIT/));
 test('no route',async()=>assert.rejects(make({routes:[]}).run('sum'),/NO_ROUTE/));
+
+test('strict enabled flag',()=>assert.throws(()=>createGateway({enabled:'false'}),/INVALID_ENABLED/));
+test('status reflects exhausted cap',async()=>{const g=make({maxRequests:1});await g.run('sum');assert.equal(g.status().stopped,true);});
