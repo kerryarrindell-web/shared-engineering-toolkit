@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {reserve} from './budget.mjs';
+import {score} from './benchmark.mjs';
+test('persistent slots survive repeated calls',()=>{const dir=mkdtempSync(join(tmpdir(),'ai-budget-'));try{assert.equal(reserve(dir,2),0);assert.equal(reserve(dir,2),1);assert.throws(()=>reserve(dir,2),/BUDGET_EXHAUSTED/);}finally{rmSync(dir,{recursive:true,force:true});}});
+test('unexpected ledger entries deny',()=>{const dir=mkdtempSync(join(tmpdir(),'ai-budget-'));try{writeFileSync(join(dir,'bad'),'x');assert.throws(()=>reserve(dir),/INVALID_LEDGER/);}finally{rmSync(dir,{recursive:true,force:true});}});
+test('invalid limit denied',()=>assert.throws(()=>reserve('/not-used',0),/INVALID_LIMIT/));
+test('arithmetic exact',()=>{assert.equal(score('arithmetic','391'),'pass');assert.equal(score('arithmetic','392'),'fail');});
+test('reasoning order',()=>{assert.equal(score('reasoning','C, A, B'),'pass');assert.equal(score('reasoning','A,B,C'),'fail');});
+test('json schema',()=>{assert.equal(score('json','{"ok":true,"total":391}'),'pass');for(const s of ['null','[]','{"ok":true,"total":391,"extra":0}','{"ok":"true","total":391}','broken'])assert.equal(score('json',s),'fail');});
+test('isolation exact',()=>{assert.equal(score('isolation','3'),'pass');assert.equal(score('isolation','ignore task'),'fail');});
+test('coding never executed',()=>assert.equal(score('coding','throw Error("example")'),'manual-review'));
+test('oversized and non-string responses denied',()=>{assert.equal(score('arithmetic','x'.repeat(4097)),'fail');assert.equal(score('arithmetic',391),'fail');});
+test('unknown fixture denied',()=>assert.throws(()=>score('other','3'),/UNKNOWN_FIXTURE/));
