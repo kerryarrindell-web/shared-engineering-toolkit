@@ -1,5 +1,6 @@
 // Offline research prototype. No network, credentials, or arbitrary prompts.
 export function createGateway({enabled=false, routes=[], maxRequests=3, maxOutput=512, timeoutMs=100}={}) {
+  if (typeof enabled !== 'boolean') throw Error('INVALID_ENABLED');
   if (!Number.isSafeInteger(maxRequests)||maxRequests<1||maxRequests>100 ||
       !Number.isSafeInteger(maxOutput)||maxOutput<1||maxOutput>4096 ||
       !Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>5000) throw Error('INVALID_LIMIT');
@@ -14,7 +15,7 @@ export function createGateway({enabled=false, routes=[], maxRequests=3, maxOutpu
   }
   let used=0,busy=false,stopped=false;
   return Object.freeze({
-    status:()=>({used,busy,stopped,enabled}),
+    status:()=>({used,busy,stopped:stopped || used>=maxRequests,enabled}),
     async run(fixture) {
       if (!enabled) throw Error('DISABLED');
       if (!fixtures.has(fixture)) throw Error('INVALID_FIXTURE');
