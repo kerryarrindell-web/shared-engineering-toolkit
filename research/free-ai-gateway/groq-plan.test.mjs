@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync,readdirSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createOfflinePlanner} from './groq-plan.mjs';
+const withRoot=fn=>{const root=mkdtempSync(join(tmpdir(),'groq-plan-'));try{fn(root);}finally{rmSync(root,{recursive:true,force:true});}};
+test('disabled consumes no budget',()=>withRoot(root=>{assert.throws(()=>createOfflinePlanner({root}).plan('arithmetic'),/DISABLED/);assert.deepEqual(readdirSync(root),[]);}));
+test('invalid enabled rejected',()=>assert.throws(()=>createOfflinePlanner({enabled:'false'}),/INVALID_ENABLED/));
+test('arbitrary input denied before reservation',()=>withRoot(root=>{assert.throws(()=>createOfflinePlanner({root,enabled:true}).plan('secret'),/INVALID_FIXTURE/);assert.deepEqual(readdirSync(root),[]);}));
+test('fixed endpoint model and limits without credentials',()=>withRoot(root=>{const p=createOfflinePlanner({root,enabled:true}).plan('arithmetic');assert.equal(p.mode,'offline-only');assert.equal(p.url,'https://api.groq.com/openai/v1/chat/completions');assert.equal(p.body.model,'openai/gpt-oss-120b');assert.equal(p.body.max_completion_tokens,256);assert.equal(p.redirect,'error');assert.equal(p.headers,undefined);assert.equal(p.body.stream,false);}));
+test('persistent budget across planner instances',()=>withRoot(root=>{for(let i=0;i<5;i++)assert.equal(createOfflinePlanner({root,enabled:true}).plan('arithmetic').reservation,i);assert.throws(()=>createOfflinePlanner({root,enabled:true}).plan('arithmetic'),/BUDGET_EXHAUSTED/);}));
+test('request immutable',()=>withRoot(root=>{const p=createOfflinePlanner({root,enabled:true}).plan('coding');assert.throws(()=>{p.body.model='other';},TypeError);assert.throws(()=>{p.body.messages[0].content='private';},TypeError);}));
