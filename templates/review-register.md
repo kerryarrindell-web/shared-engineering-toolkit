@@ -23,11 +23,19 @@ Copy this into the project's existing checkpoint record; do not create a second 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | | |
 
-"Decided by" must not be the implementer where IND-1 applies.
+"Decided by" must not be the implementer where IND-1 applies. Reuse for a mandatory independent gate needs an independent acceptor under REU-6.
+
+## User journeys
+
+List every relevant promised journey. Give a reason for each material journey that is excluded.
+
+| Journey | Disposition (PASS, FAIL, BLOCKED, NOT RUN) | Build and device | Evidence | Reason if excluded |
+| --- | --- | --- | --- | --- |
+| | | | | |
 
 ## Evidence reuse
 
-| Original evidence ID | Original mode, limits and outcome | Old SHA | New SHA | Changed paths | Scope | Impact analysis | Accepted by |
+| Original evidence ID | Original mode, limits and outcome | Old SHA | New SHA | Changed paths | Scope | Impact analysis | Independently accepted by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | | |
 

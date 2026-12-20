@@ -22,15 +22,17 @@ Canonical policy for Yara, Amethyst, Kiki Deep Blue, Sky’s Beauty, My Day and 
 
 ## Independent review
 
-IDs such as IND-1 let registers cite a rule. Protected areas are financial integrity, authentication, tenant isolation, database migrations, sensitive permissions and release safety. The implementer is whoever wrote or directed the change, including the parent agent. An independent reviewer did neither, works from its own context, forms its findings before seeing the implementer's conclusions, and leaves invocation or reviewer evidence.
+IDs such as IND-1 let registers cite a rule. Protected areas are financial integrity, authentication, tenant isolation, database migrations, sensitive permissions and release safety.
 
 - **IND-1** Implementers may propose but must not approve rejection, duplication, severity reduction, risk acceptance or closure of any High or Critical finding, or of any finding in a protected area.
 - **IND-2** A mandatory independent technical gate passes only with acceptance by a separate independent reviewer.
 - **IND-3** In-parent specialist review satisfies routing but is never independent acceptance; record the independent gate as NOT RUN.
 - **IND-4** Owner risk acceptance does not replace independent verification, turn a gate into a PASS or override a stricter project release requirement.
 - **IND-5** No finding is removed or downgraded without new contradictory evidence, and its history is kept.
-
-A gate is mandatory when the project requires it or when the change materially affects a protected area. If no independent reviewer is available, the gate stays NOT RUN and dependent acceptance waits.
+- **IND-6** The implementer is whoever wrote or directed the change, including the parent agent.
+- **IND-7** An independent reviewer did neither, works from its own context, forms its findings before seeing the implementer's conclusions, and leaves invocation or reviewer evidence.
+- **IND-8** An independent gate is mandatory when the project requires it or when the change materially affects a protected area; if no independent reviewer is available, it stays NOT RUN and dependent acceptance waits.
+- **IND-9** Material changes to the operating standard, verifier, router, specialist definitions, templates or adoption instructions require independent semantic review of the changed text and its effect on the whole policy; a passing static check is not a substitute.
 
 ## Findings and measurement
 
@@ -62,8 +64,10 @@ Record these as counts, using the [review register template](../../templates/rev
 - **REU-3** Reused evidence keeps its original verification mode, limitations and outcome.
 - **REU-4** Agent definitions, AGENTS.md, routing rules, workflows and engineering policies are potentially behaviour-changing files, not ordinary documentation.
 - **REU-5** Material changes to security, authentication, financial logic, migrations, dependencies, configuration or execution environment require fresh scoped review.
+- **REU-6** For a mandatory independent gate, an independent reviewer must accept the reuse.
+- **REU-7** Failed gates and new findings always need fresh evidence.
 
-Reuse may cover a different SHA only when the impact analysis shows the changed paths cannot affect the evidenced result. Otherwise re-review the affected scope, not everything. For a mandatory independent gate, an independent reviewer must accept the reuse. Failed gates and new findings always need fresh evidence.
+Reuse may cover a different SHA only when the impact analysis shows the changed paths cannot affect the evidenced result. Otherwise re-review the affected scope, not everything.
 
 ## User experience acceptance
 
@@ -73,6 +77,7 @@ Apply this when a deliverable reaches a user, in proportion to the change. Choos
 - **UX-2** Where laptop-independent operation is promised, test the standalone application after a cold launch, on mobile data, with the engineering laptop powered off.
 - **UX-3** No financial effect may be created, confirmed or represented as completed while offline; existing unconfirmed-intent and recovery rules still apply.
 - **UX-4** Insufficient synthetic funding is BLOCKED for positive financial-path acceptance, never a PASS; a correct rejection proves only the rejection.
+- **UX-5** Give every relevant promised user journey an explicit PASS, FAIL, BLOCKED or NOT RUN disposition, and record the reason for excluding any material journey; only PASS supports acceptance of that journey.
 
 Fund test accounts only through the project's approved ledger mechanism and approval. Label stale and simulated data. Never bypass authentication or substitute demo data on connection loss. A failed promised journey blocks that acceptance without erasing unrelated engineering evidence.
 
@@ -89,6 +94,7 @@ Pin commit, target and runtime artifact. Run relevant unit, integration, browser
 
 - **REL-1** Stricter project gates, deployment holds and approvals always take precedence; nothing in this standard authorises a merge, deployment, spending or financial activation.
 - **REL-2** Before proposing a merge to any project, check and record whether documentation or configuration merges trigger a deployment.
+- **REL-3** Additional CI consumption, recurring automation, paid resources, native builds and OTA releases each require explicit owner approval first; existing automatic checks on an approved change are not additional.
 
 ## Versioning and portability
 

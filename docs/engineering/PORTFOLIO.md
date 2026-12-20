@@ -65,4 +65,11 @@ Updated 20 December 2026. This section is the only adoption authority; do not ke
 
 The canonical My Day repository is `kerryarrindell-web/-my-day-app`, as recorded in [MY-DAY-CANONICAL.md](../MY-DAY-CANONICAL.md). Static configuration does not prove that native delegation ran. Record the workspace evidence, gaps and rollback reference in each project's own adoption PR. Yara beta remains **NO-GO**.
 
+### Version 1.0.0 adoption history
+
+- V: the pinned text was committed at `2564dd7` and reached `main` through PR #10 (`4535f19`) on 30 November 2026. It still reads "candidate for review", and that pinned revision must not be edited.
+- R: draft PR #11 records that the owner authorised the pointer merges into Yara, Rota & Pay, Kiki and Sky’s Beauty. My Day was held.
+- R: PR #11 also records that its technical review was not an independent GitHub approval. No independent acceptance of 1.0.0 is claimed here.
+- V: PR #11 is an unmerged draft, so PRE-03 in [OPEN-FINDINGS.md](OPEN-FINDINGS.md) stays open.
+
 Initial [toolkit verification](https://github.com/kerryarrindell-web/shared-engineering-toolkit/actions/runs/46467648751) passed discovery, offline evaluation, AgentShield, Gitleaks and Semgrep. Platform discovery reference: [Cursor rules](https://cursor.com/docs/context/rules), [Codex instructions](https://developers.openai.com/codex/guides/agents-md), and [GitHub reusable workflows](https://docs.github.com/en/actions/sharing-automations/reusing-workflows). File discoverability is verified statically; native runtime parity is only documented for the recorded Desktop run.
