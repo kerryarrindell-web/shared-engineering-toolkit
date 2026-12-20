@@ -49,14 +49,20 @@ Exactly eight specialist files and identical router blob `ce78f917` were found a
 
 Required before releases: Amethyst phone and assistive-technology acceptance and eventual production approval, Kiki authenticated release/rules history when needed, Salon confirmed staging configuration/owner receipt and approval, Yara integrity and adversarial/security acceptance. BrightHR direct use needs redacted employee-only sample. Hands-on Cloud specialist parity is unverified. Independent deployment-level validation of provider isolation, hosted costs and retention is open. No credentials, expenditure or production approval is needed for this documentation review.
 
-## Adoption review queue
+## Standard adoption register
 
-Review toolkit [PR #10](https://github.com/kerryarrindell-web/shared-engineering-toolkit/pull/10) before adopting its version 1.0.0. Pointer-only drafts pin `2564dd739b9391a47bd8ddedc35185fbf13c25cb`; this evidence addendum does not change the pinned standard. Verify all five diffs again before merge, especially the My Day Pages trigger. Update app pointers together only after a reviewed policy revision.
+Updated 20 December 2026. This section is the only adoption authority; do not keep a second matrix. It supersedes the 30 November pointer queue. **V**, **R** and **U** are defined at the top. Merge state for 1.0.0 comes from the owner's adoption record in draft [PR #11](https://github.com/kerryarrindell-web/shared-engineering-toolkit/pull/11), unless marked V. Adopted 1.0.0 pin: `2564dd739b9391a47bd8ddedc35185fbf13c25cb`.
 
-- [yaracard documentation draft](https://github.com/kerryarrindell-web/yaracard/pull/51)
-- [kerrys-rota-pay documentation draft](https://github.com/kerryarrindell-web/kerrys-rota-pay/pull/23)
-- [kiki-baby-tracker documentation draft](https://github.com/kerryarrindell-web/kiki-baby-tracker/pull/5)
-- [Skys-beauty-salon- documentation draft](https://github.com/kerryarrindell-web/Skys-beauty-salon-/pull/18)
-- [-my-day-app documentation draft](https://github.com/kerryarrindell-web/-my-day-app/pull/8)
+| Project | 1.0.0 pointer | Does a docs or config merge deploy? | 1.1.0 status |
+| --- | --- | --- | --- |
+| Toolkit | V canonical source, [PR #10](https://github.com/kerryarrindell-web/shared-engineering-toolkit/pull/10) merged | V no deploy workflow in this repository | Candidate, [PR #16](https://github.com/kerryarrindell-web/shared-engineering-toolkit/pull/16) |
+| Yara | R merged, [#51](https://github.com/kerryarrindell-web/yaracard/pull/51) | U check first | Not proposed |
+| Rota & Pay (Amethyst) | R merged, [#23](https://github.com/kerryarrindell-web/kerrys-rota-pay/pull/23) | U check first | Not proposed |
+| Kiki Deep Blue | R merged, [#5](https://github.com/kerryarrindell-web/kiki-baby-tracker/pull/5) | U check first | Not proposed |
+| Sky’s Beauty | R merged, [#18](https://github.com/kerryarrindell-web/Skys-beauty-salon-/pull/18) | U check first, including Lovable-managed resources | Not proposed |
+| My Day Bloom | V not merged, [#8](https://github.com/kerryarrindell-web/-my-day-app/pull/8) | R yes: an earlier router-only merge to `main` triggered Pages | **HOLD** pending separate deployment-trigger and release review |
+| Nexus | None | Not applicable | Planning-only; no implementation |
+
+The canonical My Day repository is `kerryarrindell-web/-my-day-app`, as recorded in [MY-DAY-CANONICAL.md](../MY-DAY-CANONICAL.md). Static configuration does not prove that native delegation ran. Record the workspace evidence, gaps and rollback reference in each project's own adoption PR. Yara beta remains **NO-GO**.
 
 Initial [toolkit verification](https://github.com/kerryarrindell-web/shared-engineering-toolkit/actions/runs/46467648751) passed discovery, offline evaluation, AgentShield, Gitleaks and Semgrep. Platform discovery reference: [Cursor rules](https://cursor.com/docs/context/rules), [Codex instructions](https://developers.openai.com/codex/guides/agents-md), and [GitHub reusable workflows](https://docs.github.com/en/actions/sharing-automations/reusing-workflows). File discoverability is verified statically; native runtime parity is only documented for the recorded Desktop run.
